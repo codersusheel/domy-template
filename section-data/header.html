@@ -1,594 +1,998 @@
-<!-- =========================================
-     HAPROVEN | FLEXIBLE NAVIGATION HEADER
-========================================= -->
-
-<header class="site-header " id="siteHeader">
-
-    <div class="header-container">
-
-        <!-- BRAND -->
-        <a href="/" class="site-brand" aria-label="Haproven Home">
-
-            <img src="/assets/img/logo.png" alt="Haproven" class="brand-logo" width="40" height="40">
-
-            <span class="brand-name">Haproven</span>
-
-        </a>
-
-        <!-- DESKTOP NAVIGATION -->
-        <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
-
-            <!-- MAIN LINKS -->
-            <div class="nav-main" id="navMain">
-
-                <a href="/" class="nav-link">Home</a>
-                <a href="/projects/" class="nav-link">Projects</a>
-                <a href="/events/" class="nav-link">Events</a>
-                <a href="/community/" class="nav-link">Community</a>
-
-            </div>
-
-            <!-- MORE LINKS -->
-            <div class="nav-more" id="navMore">
-
-                <button type="button" class="more-toggle" id="moreToggle" aria-expanded="false"
-                    aria-controls="moreDropdown">
-                    More
-                    <span class="more-arrow">⌄</span>
-                </button>
-
-                <div class="more-dropdown" id="moreDropdown">
-
-                    <!-- EXTRA LINKS -->
-                    <a href="/pages/" class="nav-link">Pages</a>
-                    <a href="/teams/" class="nav-link">Teams</a>
-                    <a href="/tools/" class="nav-link">Tools</a>
-                    <a href="/about/" class="nav-link">About</a>
-                    <a href="/contact/" class="nav-link">Contact</a>
-                    <a href="/roadmap/" class="nav-link">Roadmap</a>
-                    <a href="/haproid/" class="nav-link">HaproID</a>
-                    <a href="/certificates/" class="nav-link">Certificates</a>
-                    <a href="/benefits/" class="nav-link">Benefits</a>
-                    <a href="/jobs/" class="nav-link">Jobs</a>
-                    <a href="/search/" class="nav-link">Search</a>
-
-                </div>
-
-            </div>
-
-        </nav>
-
-        <!-- ACTIONS -->
-        <div class="header-actions">
-
-            <!-- THEME -->
-            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="4"></circle>
-                    <path d="M12 2v2 M12 20v2
-                             M4.93 4.93l1.42 1.42
-                             M17.65 17.65l1.42 1.42
-                             M2 12h2 M20 12h2
-                             M4.93 19.07l1.42-1.42
-                             M17.65 6.35l1.42-1.42" />
-                </svg>
-            </button>
-
-            <!-- CTA -->
-            <a href="/admission/" class="header-cta">
-                Get Started
-            </a>
-
-            <!-- MOBILE MENU -->
-            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"
-                aria-controls="navMenu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-        </div>
-
-    </div>
-
-</header>
+<!-- <link rel="stylesheet" href="/assets/css/main/color.css"> -->
 
 
 
+<!-- header css -->
 
 <style>
-    /* =========================================
-   HAPROVEN | FLEXIBLE RESPONSIVE HEADER
-========================================= */
+    @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
 
 
-    #siteHeader {
-        padding: 5px 10%;
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+
     }
 
-    .site-header {
-        --hp-blue: #2563eb;
 
-        position: sticky;
+
+
+    header a {
+        text-decoration: none;
+    }
+
+    header a :hover {
+        color: #d52cf7;
+    }
+
+    header p {
+        font-size: 13px;
+    }
+
+    header ul {
+        list-style: none;
+    }
+
+
+    #header {
+        position: fixed;
         top: 0;
+        left: 0;
+        width: 100%;
         z-index: 1000;
-
-        border-bottom: 1px solid var(--header-border, #e5e7eb);
+        transition: transform 0.3s ease;
     }
 
-    /* HEADER CONTAINER */
+    #header.hide {
+        transform: translateY(-100%);
+    }
 
-    .header-container {
+    header {
+        position: fixed;
+        left: 0;
+        top: 0;
+        right: 0;
+        z-index: 1000;
+        background: var(--bg2);
 
+    }
 
-
-        min-height: 72px;
-        margin: auto;
-
+    .header {
+        width: 100%;
+        height: 55px;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        max-width: 1500px;
+        margin: auto;
+    }
+
+    .logo {
+        margin: 0;
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+
+    .logo div {
+        font-size: 24px;
+        
+    }
+
+
+
+    .logo span {
+        font-size: 20px;
+        text-shadow: 2px 2px 5px var(--btn);
+    }
+
+    .logo a {
+        list-style: none;
+        text-decoration: none;
+    }
+
+
+
+
+    .header-right-side {
+        display: flex;
+        align-items: center;
         gap: 20px;
+
     }
 
-    /* BRAND */
-
-    .site-brand {
+    .header-manu {
         display: flex;
+        gap: 20px;
+        right: 15px;
         align-items: center;
-        gap: 10px;
-        flex-shrink: 0;
-
-        color: inherit;
-        text-decoration: none;
+        border: transparent;
+        box-shadow: transparent;
     }
 
-    .brand-logo {
-        width: 38px;
-        height: 38px;
-        object-fit: contain;
-    }
-
-    .brand-name {
-        font-size: 21px;
-        font-weight: 750;
-        letter-spacing: -0.5px;
-    }
-
-    /* DESKTOP NAVIGATION */
-
-    .nav-menu {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        flex: 1;
-    }
-
-    .nav-main {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-    }
-
-    .nav-link {
-        display: flex;
-        align-items: center;
-
-        padding: 10px 13px;
-        border-radius: 9px;
-
-        color: var(--header-muted, #4b5563);
-        text-decoration: none;
-
-        font-size: 14px;
-        font-weight: 550;
-
-        transition: background .2s, color .2s;
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-        color: var(--hp-blue);
-        background: var(--header-active-bg, #eff6ff);
-    }
-
-    /* MORE DROPDOWN */
-
-    .nav-more {
-        position: relative;
-    }
-
-    .more-toggle {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-
-        padding: 10px 13px;
-        border: 0;
-        border-radius: 9px;
-
-        background: transparent;
-        color: inherit;
-
-        font: inherit;
-        font-size: 14px;
+    .menu-toggle {
+        font-size: 20px;
         cursor: pointer;
     }
 
-    .more-toggle:hover,
-    .nav-more.is-open .more-toggle {
-        color: var(--hp-blue);
-        background: var(--header-hover, #f3f4f6);
-    }
 
-    .more-arrow {
-        font-size: 16px;
-        transition: transform .2s;
-    }
-
-    .nav-more.is-open .more-arrow {
-        transform: rotate(180deg);
-    }
-
-    /* DESKTOP DROPDOWN */
-
-    .more-dropdown {
-        position: absolute;
-        top: calc(100% + 0px);
-        right: 0;
-
-        overflow-y: scroll;
-        scrollbar-width: none;
-
-        width: 240px;
-        max-height: 65vh;
-        padding: 8px;
-        background: var(--header-bg, #ffffff);
-        border: 1px solid var(--header-border, #e5e7eb);
-        border-radius: 13px;
-
-        box-shadow: 0 12px 35px rgba(0, 0, 0, .10);
-
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-
-        transform: translateY(6px);
-
-        transition: opacity .2s, transform .2s, visibility .2s;
-    }
-
-    .more-dropdown .nav-link {
-        width: 90%;
-        padding: 11px 10px;
-    }
-
-    /* DESKTOP MORE HOVER */
-
-
-
-    @media (min-width: 851px) {
-
-
-        .nav-more:hover .more-dropdown,
-        .nav-more:focus-within .more-dropdown {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-            transform: translateY(0);
-        }
-
-        .nav-more:hover .more-arrow {
-            transform: rotate(180deg);
-        }
-
-    }
-
-    /* HEADER ACTIONS */
-
-    .header-actions {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-shrink: 0;
-    }
-
-    .theme-toggle,
-    .menu-toggle {
-        width: 40px;
-        height: 40px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        border: 1px solid var(--header-border, #e5e7eb);
-        border-radius: 10px;
-
-        background: transparent;
-        color: inherit;
-
-        cursor: pointer;
-    }
-
-    .theme-toggle svg {
-        width: 19px;
-        height: 19px;
-    }
-
-    .theme-toggle:hover {
-        color: var(--hp-blue);
-    }
-
-    /* CTA */
-
-    .header-cta {
-        padding: 10px 16px;
-        border-radius: 9px;
-
-        background: var(--hp-blue);
-        color: #ffffff;
-
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 600;
-        white-space: nowrap;
-
-        transition: opacity .2s;
-    }
-
-    .header-cta:hover {
-        opacity: .88;
-    }
-
-    /* MENU BUTTON */
-
-    .menu-toggle {
+    #navbar-mobile {
         display: none;
+    }
+
+    .menu-toggle {
+        width: 30px;
+        height: 30px;
+        display: flex;
         flex-direction: column;
+        justify-content: center;
+        align-items: center;
         gap: 5px;
+        cursor: pointer;
     }
 
     .menu-toggle span {
-        width: 18px;
+        width: 26px;
+        height: 2.5px;
+        display: block;
+        border-radius: 5px;
+        background-color: #06b6d4;
+    }
+
+
+    .header-senter ul {
+        display: flex;
+        gap: 20px;
+    }
+
+
+    .header-senter ul a {
+        font-size: 13px;
+    }
+
+    .by-haproven {
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        height: 220px;
+    }
+
+    .by-haproven li a {
+        font-size: 50px;
+        transition: all 0.5s ease;
+    }
+
+    .by-haproven li a:hover {
+        transform: translateY(-5px);
+    }
+
+    .header-senter a {
+        color: #fff;
+        list-style: upper-alpha
+    }
+
+    .header a:hover {
+        color: #139dee;
+        list-style: none;
+    }
+
+
+    .menu {
+        display: flex;
+        gap: 26px;
+        align-items: center;
+    }
+
+    .menu a {
+        text-decoration: none;
+        font-weight: 500;
+        position: relative;
+    }
+
+    .menu a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 0;
         height: 2px;
+        transition: .3s;
+    }
 
+    .menu a:hover::after {
+        width: 100%;
+    }
+
+    .menu .btn {
+        padding: 7px 18px;
+        border-radius: 22px;
+    }
+
+    .quick-actions {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 12px;
+        background-color: #06b5d427;
         border-radius: 3px;
-        background: currentColor;
-
-        transition: transform .2s, opacity .2s;
     }
 
-    .menu-toggle.is-open span:nth-child(1) {
-        transform: translateY(7px) rotate(45deg);
+
+    #langBtn {
+        padding: 1px 2px;
+        background: transparent;
     }
 
-    .menu-toggle.is-open span:nth-child(2) {
-        opacity: 0;
+    #theme-toggle {
+        box-shadow: none;
+        border: none;
+        background: transparent;
+
     }
 
-    .menu-toggle.is-open span:nth-child(3) {
-        transform: translateY(-7px) rotate(-45deg);
+    #dot6 {
+        margin-bottom: 20px;
     }
 
-    /* =========================================
-   MOBILE RIGHT SIDE DRAWER
-========================================= */
+    #dot6 a {
+        width: 55px;
+        height: 60px;
+        text-decoration: none;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+        border: 1px solid;
+        color: #000;
+    }
 
-    @media (max-width: 850px) {
+    #dot6 a:hover {
+        transform: translateY(-3px);
+        background: #6b6b6b2e;
+        border: 1px dotted;
+    }
 
 
-        #siteHeader {
-            padding: 5px 2%;
-        }
+    .action-box i {
+        font-size: 18px;
+    }
 
-        .header-container {
-            width: 92%;
-            min-height: 66px;
-            gap: 10px;
-        }
+    .action-box span {
+        margin-top: 5px;
+        font-size: 11px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
 
-        .brand-name {
-            font-size: 19px;
-        }
+    }
 
-        /* DRAWER */
 
-        .nav-menu {
-            position: fixed;
+    .action-box .icon {
+        font-size: large;
 
-            top: 0;
-            right: 0;
-            left: auto;
+    }
 
-            width: min(300px, 85vw);
-            height: 100vh;
-            height: 100dvh;
 
-            padding: 0;
 
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            justify-content: flex-start;
-            gap: 0;
 
-            background: var(--header-bg, #ffffff);
-            color: var(--header-text, #111827);
+    /* 6 Dot Button */
+    .dot-menu-btn {
+        height: 40px;
+        background-color: transparent;
+        border: none;
+        border-radius: 10px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        padding: 8px;
+        cursor: pointer;
+        box-shadow: none;
+    }
 
-            border-left: 1px solid var(--header-border, #e5e7eb);
 
-            box-shadow: -12px 0 35px rgba(0, 0, 0, .10);
 
-            overflow: hidden;
+    .dot-menu-btn span {
+        width: 5px;
+        height: 5px;
+        background: #06b6d4;
+        border-radius: 50%;
+    }
 
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
+    .member-box span {
+        margin-top: 6px;
+        font-size: 13px;
+        text-align: center;
+        width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 
-            transform: translateX(100%);
+    .team-dropdown {
+        position: absolute;
+        top: 52px;
+        right: 0;
+        width: 270px;
+        max-width: 270px;
+        height: 400px;
+        background: white;
+        border-radius: 12px;
+        padding: 10px;
+        display: none;
+        overflow-y: auto;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        scrollbar-width: thin;
+        scrollbar-color: var(--box-shadow);
+    }
 
-            transition:
-                transform .25s ease,
-                opacity .25s ease,
-                visibility .25s ease;
-        }
+    .team-dropdown.active {
+        display: flex;
+        flex-wrap: wrap;
+    }
 
-        /* OPEN DRAWER */
+    .member-box {
+        width: 80px;
+        width: 75px;
+        text-decoration: none;
+        color: black;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 8px;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
 
-        .nav-menu.is-open {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
+    .member-box:hover {
+        background: #f3f3f3;
+    }
 
-            transform: translateX(0);
-        }
+    .member-box img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid;
 
-        /* ALL MAIN LINKS */
+    }
 
-        .nav-main {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
+    .member-box span {
+        margin-top: 6px;
+        font-size: 10px;
+        text-align: center;
+    }
 
-            gap: 3px;
 
-            padding: 12px 10px 0;
-        }
 
-        /* MORE SECTION */
 
-        .nav-more {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            min-height: 0;
+    #langBtn {
+        color: #000;
+    }
 
-            margin: 0;
-        }
 
-        /* MORE BUTTON HIDE ON MOBILE */
 
-        .more-toggle {
+    @media (min-width:1280px) {
+        .menu-toggle {
             display: none;
         }
 
-        /* ALL LINKS SHOW AT ONCE */
 
-        .more-dropdown {
-            position: static;
+    }
 
-            width: 100%;
-            max-height: none;
 
-            flex: 1;
-            min-height: 0;
+    @media(max-width:1279px) {
 
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
 
-            overflow-y: auto;
-            overscroll-behavior: contain;
+        .header-senter {
+            display: none;
+        }
 
-            padding: 8px 10px 20px;
+        #navbar-mobile {
+            position: absolute;
+            top: 50px;
+            width: 190px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            box-shadow: var(--box-shadow);
+            height: 100vh;
+            right: 0;
+            background-color: #191818e6;
+
+        }
+
+        #navbar-mobile span {
+            padding: 5px;
+        }
+
+        #navbar-mobile.show {
+            display: block;
+            font-size: 12px;
+           
+        }
+        #navbar-mobile li a {
+           color: #e9ebfb;
+           
+        }
+
+        .navbar-mobile {
+            list-style: none;
+            padding: 0;
             margin: 0;
-
-            border: 0;
-            border-radius: 0;
-
-            background: transparent;
-            box-shadow: none;
-
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-
-            transform: none;
-
+            height: 80vh;
+            overflow: scroll;
             scrollbar-width: thin;
         }
 
-        .more-dropdown .nav-link,
-        .nav-main .nav-link {
-            width: 100%;
-            flex-shrink: 0;
-
-            justify-content: flex-start;
-
-            padding: 12px 14px;
-            border-radius: 9px;
-
-            font-size: 14px;
+        #navbar-mobile li {
+            margin: 18px 0;
         }
 
-        /* MOBILE BUTTON */
 
-        .menu-toggle {
+        #navbar-mobile a {
+            text-decoration: none;
+            padding: 11px 0;
+            color: var(--hfa-text, #fff);
+        }
+
+        #navbar-mobile a:hover {
+            color: var(--text-hover, #0499fddd);
+        }
+
+        .mobile-social {
             display: flex;
-            flex-shrink: 0;
+            justify-content: space-around;
+            overflow: scroll;
+            width: 200px;
+            gap: 25px;
+            position: fixed;
+            scrollbar-width: none;
+            padding: 0 20px;
+            position: absolute;
+            left: 5px;
+            right: 5px;
+
         }
 
-        /* CTA */
 
-        .header-cta {
-            padding: 9px 12px;
-            font-size: 13px;
+        #langBtn {
+            cursor: pointer;
+
         }
+
+
+
+        #navbar ul {
+            flex-direction: column;
+            gap: 0;
+        }
+
+        #navbar li {
+            padding: 14px 20px;
+        }
+
+
+        .dots {
+            display: block
+        }
+
+        .menu {
+            position: absolute;
+            top: 60px;
+            right: 18px;
+            width: 190px;
+            flex-direction: column;
+            gap: 14px;
+            padding: 0 35px;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .18);
+            opacity: 0;
+            transform: translateY(-10px) scale(.95);
+            pointer-events: none;
+            transition: .35s ease;
+        }
+
+        .menu.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .menu a {
+            padding: 6px 0;
+        }
+
+        .menu .btn {
+            text-align: center;
+        }
+
+
 
     }
 
-    /* SMALL MOBILE */
+    @media (max-width: 1023px) {
 
-    @media (max-width: 380px) {
 
-        .header-actions {
-            gap: 7px;
-        }
-
-        .header-cta {
+        .header-senter ul {
             display: none;
         }
 
-        .nav-menu {
-            width: 85vw;
+        .logo span {
+            color: rgb(0, 0, 0);
         }
 
     }
 
-    /* =========================================
-   DARK THEME
-========================================= */
 
-    html.dark .site-header {
-        --header-bg: #111827;
-        --header-text: #f9fafb;
-        --header-muted: #9ca3af;
-        --header-border: #273244;
-        --header-hover: #1f2937;
-        --header-active-bg: #172554;
+
+    /* ===============================================
+/////         main-content                ///////
+=================================================*/
+
+
+    .main {
+        transition: margin-left 0.3s ease;
+        width: 100%;
+        min-height: 100vh;
+
     }
 
-    html.dark .nav-link.active {
-        color: #60a5fa;
+    .article {
+        padding-top: 60px;
+
+    }
+
+    .section {
+        margin: auto;
+
+    }
+
+
+
+    /* ========= footer ----------------- */
+
+    .footer {
+        text-align: center;
+        width: 100%;
+        padding: 25px 0;
+    }
+
+    .foot {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 2fr;
+        gap: 40px;
+        padding: 70px 5%;
+        background: #090909;
+        color: #f9f9f9;
+
+    }
+
+    .foot-box h2,
+    .foot-box h3 {
+        margin-bottom: 18px;
+        font-size: 1.3rem;
+    }
+
+    .foot-box p {
+        color: #94a3b8;
+        line-height: 1.8;
+        font-size: 0.95rem;
+    }
+
+    .foot-box ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+
+
+    .foot-box ul li a {
+        text-decoration: none;
+        color: #94a3b8;
+        transition: 0.3s;
+        font-size: 13px;
+    }
+
+    .foot-box ul li a:hover {
+        color: #38bdf8;
+        padding-left: 5px;
+    }
+
+    @media (max-width: 1023px) {
+        .foot {
+            display: none;
+        }
+    }
+
+    .contact-item span {
+        font-weight: 600;
+        color: #ffffff;
+    }
+
+    .contact-item a {
+        color: #0079f2;
+        text-decoration: none;
+    }
+
+    .contact-item a:hover {
+        text-decoration: underline;
     }
 
 
 
 
-    /* =========================================
-   ACCESSIBILITY
-========================================= */
 
-    @media (prefers-reduced-motion: reduce) {
 
-        .site-header *,
-        .site-header *::before {
-            transition: none !important;
+
+
+    /*==================================================
+//////         Header fix                 /////////
+==================================================*/
+
+
+
+
+    .header {
+        margin: auto;
+    }
+
+
+
+
+
+
+    @media (max-width: 480px) {
+        .hero-actions {
+            display: flex;
+        }
+    }
+
+
+
+    /*     
+@media (min-width: 1280px) {
+
+    .header {
+        max-width: 100%;
+    }
+
+    .sidebar {
+        display: block;
+    }
+
+    header {
+        background: transparent;
+    }
+
+    .section {
+        padding: 100px 1%;
+    }
+
+}
+
+@media (min-width: 1280px) and (max-width: 1500px) {
+
+    .sidebar,
+    .sidebar-footer {
+        width: 220px;
+    }
+
+
+    .main,
+    footer {
+        padding-left: 220px;
+    }
+
+    .sidebar-footer {
+        padding-left: 10px;
+    }
+
+}
+
+@media (min-width: 1501px) {
+
+    .main,
+    footer {
+        padding-left: 250px;
+    }
+
+    .section {
+        max-width: 1900px;
+        margin: auto;
+    }
+
+} 
+    */
+
+
+
+
+    #theme-toggle {
+        border: none;
+        background: transparent;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+
+
+    .main-content {
+        background-color: var(--bg, white);
+        color: var(--text, rgb(11, 11, 11));
+    }
+
+
+
+
+
+
+    .btn {
+        padding: 10px 25px;
+        box-shadow: 0 0 1px 1px;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        border: 3px double;
+    }
+
+    .btnf {
+        background-color: var(--btn, #4da3ff);
+        color: #ffffff;
+    }
+
+    .btns {
+        background-color: transparent;
+        color: var(--tital);
+    }
+
+    .btn:hover {
+        transform: translateY(-0px);
+        border-color: rgba(255, 255, 255, 0.3);
+        filter: brightness(1.05);
+        border: 3px dotted transparent;
+    }
+
+
+    @media (max-width:720px) {
+        .btn {
+            padding: 8px 12px;
+        }
+    }
+
+
+
+
+    .fa-brands,
+    .fab {
+        font-weight: 400;
+        font-size: 20px;
+    }
+
+    /* .sidebar-footer a {
+        color: #0079f2 !important;
+    } */
+
+
+
+
+    /* =========================================================
+   HEADER NAVIGATION
+   ========================================================= */
+
+    #header-links {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    #header-links .nav-item {
+        position: relative;
+    }
+
+    #header-links .nav-link,
+    #header-links .dropdown-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        color: #94a3b8;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    #header-links i {
+        font-size: 14px;
+        color: #38bdf8;
+    }
+
+    #header-links .fa-chevron-down {
+        font-size: 11px;
+        margin-left: 4px;
+
+        transition: transform 0.3s ease;
+    }
+
+    #header-links .nav-link:hover,
+    #header-links .dropdown-toggle:hover,
+    #header-links .nav-item.dropdown:hover>.dropdown-toggle {
+        color: #0e81f4;
+        background: rgba(255, 255, 255, 0.06);
+    }
+
+    #header-links .nav-item.dropdown:hover .fa-chevron-down {
+        transform: rotate(180deg);
+    }
+
+
+    /* =========================================================
+   DROPDOWN
+   ========================================================= */
+
+    #header-links .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 220px;
+        max-width: calc(50vw - 30px);
+        width: max-content;
+        box-sizing: border-box;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 8px;
+        margin-top: 8px;
+        background: rgba(2, 6, 23, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        box-shadow:
+            0 10px 25px -5px rgba(0, 0, 0, 0.5),
+            0 8px 10px -6px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(12px);
+        list-style: none;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition:
+            opacity 0.25s ease,
+            visibility 0.25s ease,
+            transform 0.25s ease;
+        z-index: 99999;
+        overflow: visible;
+    }
+
+
+    #header-links .nav-item.dropdown:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+
+    #header-links .dropdown-menu li {
+        flex: 0 0 auto;
+
+        width: auto;
+
+        max-width: 100%;
+    }
+
+    #header-links .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: max-content;
+        max-width: 100%;
+        padding: 10px 16px;
+        color: #cbd5e1;
+        font-size: 13px;
+        text-decoration: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+
+    #header-links .dropdown-menu a:hover {
+        background: rgba(37, 99, 235, 0.15);
+        color: #38bdf8;
+        padding-left: 20px;
+    }
+
+
+    #header-links .nav-item:last-child .dropdown-menu {
+        left: auto;
+        right: 0;
+    }
+
+
+
+    #header-links .nav-item:nth-last-child(2) .dropdown-menu {
+        left: auto;
+        right: 0;
+    }
+
+
+    #header,
+    .header,
+    .header-senter {
+        overflow: visible !important;
+    }
+
+
+    @media (max-width: 768px) {
+
+        #header-links {
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+            gap: 4px;
         }
 
+
+        #header-links .nav-item,
+        #header-links .nav-link,
+        #header-links .dropdown-toggle {
+            width: 100%;
+        }
+
+
+        #header-links .dropdown-menu {
+            position: static;
+            width: 100%;
+            max-width: 100%;
+            display: block;
+            margin-top: 4px;
+            margin-left: 12px;
+            box-shadow: none;
+            background: rgba(255, 255, 255, 0.02);
+            transform: none;
+            overflow: visible;
+        }
+
+
+        #header-links .dropdown-menu li {
+            width: 100%;
+        }
+
+
+        #header-links .dropdown-menu a {
+            width: 100%;
+            max-width: 100%;
+            white-space: normal;
+            text-overflow: clip;
+        }
+
+    }
+
+
+
+
+    .header {
+        padding: 0 5%;
+    }
+
+    @media (max-width: 768px) {
+
+        .header {
+            padding: 0 2%;
+        }
     }
 </style>
 
@@ -599,229 +1003,5828 @@
 
 
 
+
+
+
+
+
+
+<header id="header">
+
+    <div class="header">
+        <div class="logo">
+            <a href="/">
+                <div class="haproven-brand animate" data-name="haproven by hapTools">haproven </div>
+            </a>
+        </div>
+
+        <div class="header-senter">
+            <ul id="header-links">
+                <li class="nav-loading"><i class="fas fa-spinner fa-spin"></i> Loading...</li>
+                <li class="nav-loading"><i class="fas fa-spinner fa-spin"></i> Loading...</li>
+                <li class="nav-loading"><i class="fas fa-spinner fa-spin"></i> Loading...</li>
+            </ul>
+        </div>
+
+
+        <div class="header-right-side">
+
+            <div class="header-manu">
+                <div class="menu-wrapper">
+
+                    <button class="dot-menu-btn" id="dot6menu" aria-label="Toggle Apps Menu">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                    </button>
+
+                    <div class="team-dropdown" id="teamDropdown">
+
+                        <div class="quick-actions" id="dot6">
+                            <a href="javascript:void(0)" class="action-box" onclick="toggleLanguage()">
+                                <div class="language-switch">
+                                    <button id="langBtn">हिंदी</button>
+                                </div>
+                                <span>Lang..</span>
+                            </a>
+                            <a id="theme-toggle" class="action-box" href="javascript:void(0)">
+                                <span class="icon sun">☀️</span>
+                                <span class="icon moon">🌙</span>
+                                <span>Theme</span>
+                            </a>
+                            <a href="#" id="login-action" class="action-box">
+                                <i class="ri-login-circle-line"></i>
+                                <span>Login</span>
+                            </a>
+
+
+
+
+
+                            <a href="#" id="main-audio-button" class="action-box">
+                                <i class="fa-solid fa-volume-low"></i>
+                                <span>Audio</span>
+                            </a>
+
+                        </div>
+
+                        <ul class="by-haproven" id="by-haproven">
+                            <!-- haproven eco. link -->
+                            <li>
+                                <a href="" class="member-box">
+                                    <i class="fas fa-circle-notch fa-spin fa-4px"></i>
+                                    <span>Loading...</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="" class="member-box">
+                                    <i class="fas fa-circle-notch fa-spin fa-4px"></i>
+                                    <span>Loading...</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="" class="member-box">
+                                    <i class="fas fa-circle-notch fa-spin fa-4px"></i>
+                                    <span>Loading...</span>
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-toggle" id="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav id="navbar-mobile">
+                <!-- <div class="menu-title">Main Menu</div> -->
+
+                <ul class="navbar-mobile" id="mobile-sidebar">
+                    <li class="sidebar-icon-loading">
+                        <i class="fas fa-circle-notch fa-spin"></i> <span>Loading Menu...</span>
+                    </li>
+                </ul>
+
+                <hr class="hr">
+
+                <div class="mobile-social haproven-sosal-links">
+                    <a aria-label="loading"><i class="fas fa-circle-notch fa-spin" style="color: #007bff;"></i></a>
+                    <a aria-label="loading"><i class="fas fa-circle-notch fa-spin" style="color: #007bff;"></i></a>
+                    <a aria-label="loading"><i class="fas fa-circle-notch fa-spin" style="color: #007bff;"></i></a>
+                </div>
+            </nav>
+        </div>
+
+    </div>
+
+
+</header>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+  <script src="/assets/js/auth/auth-api.js" defer></script>
+  <script src="/assets/js/auth/auth-ui.js" defer></script>
+  <script src="/assets/js/auth/auth-logic.js" defer></script> -->
+
+
+<!-- haproven logo  -->
 <script>
+    (function (root) {
+        "use strict";
 
+        if (!root || root.dataset.brandInitialized === "true") return;
+        root.dataset.brandInitialized = "true";
 
-    /* =========================================
-       HAPROVEN | HEADER CONTROLLER
-       External HTML + Responsive Navigation
-    ========================================= */
+        // CSS inject
+        if (!document.querySelector("#haproven-brand-style")) {
+            const style = document.createElement("style");
+            style.id = "haproven-brand-style";
 
-    (() => {
-
-        function initHeader() {
-
-            const header = document.getElementById("siteHeader");
-
-            if (!header || header.dataset.initialized) return;
-
-            header.dataset.initialized = "true";
-
-            const menu = header.querySelector("#navMenu");
-            const menuToggle = header.querySelector("#menuToggle");
-
-            const more = header.querySelector("#navMore");
-            const moreToggle = header.querySelector("#moreToggle");
-
-            const themeToggle = header.querySelector("#themeToggle");
-
-            /* =====================================
-               ACTIVE PAGE
-            ===================================== */
-
-            const currentPath =
-                location.pathname.replace(/\/+$/, "") || "/";
-
-            header.querySelectorAll(".nav-link").forEach(link => {
-
-                const path = new URL(link.href, location.origin)
-                    .pathname.replace(/\/+$/, "") || "/";
-
-                const active = path === currentPath;
-
-                link.classList.toggle("active", active);
-
-                if (active) {
-                    link.setAttribute("aria-current", "page");
-                } else {
-                    link.removeAttribute("aria-current");
-                }
-
-            });
-
-            /* =====================================
-               MOBILE MENU
-            ===================================== */
-
-            function closeMenu() {
-
-                menu?.classList.remove("is-open");
-                menuToggle?.classList.remove("is-open");
-
-                menuToggle?.setAttribute("aria-expanded", "false");
-                menuToggle?.setAttribute("aria-label", "Open navigation");
-
+            style.textContent = `
+            :root {
+                --hap-purple: #bc1be7;
             }
 
-            menuToggle?.addEventListener("click", () => {
-
-                const open = menu.classList.toggle("is-open");
-
-                menuToggle.classList.toggle("is-open", open);
-
-                menuToggle.setAttribute("aria-expanded", String(open));
-
-                menuToggle.setAttribute(
-                    "aria-label",
-                    open ? "Close navigation" : "Open navigation"
-                );
-
-                if (!open) closeMore();
-
-            });
-
-            /* =====================================
-               MORE DROPDOWN
-            ===================================== */
-
-            function closeMore() {
-
-                more?.classList.remove("is-open");
-
-                moreToggle?.setAttribute("aria-expanded", "false");
-
+            .haproven-brand {
+                display: flex;
+                align-items: center;
+                width: max-content;
+                font-family: Inter, system-ui, sans-serif;
+                cursor: pointer;
+                user-select: none;
+                transition: transform .25s ease;
             }
 
-            /* MOBILE CLICK */
+            .haproven-brand:active {
+                transform: scale(.96);
+            }
 
-            moreToggle?.addEventListener("click", () => {
+            .haproven-icon {
+                position: relative;
+                width: 36px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                transition: transform .3s ease;
+            }
 
-                if (window.matchMedia("(max-width: 850px)").matches) {
+            .haproven-brand:hover .haproven-icon {
+                transform: scale(1.04);
+            }
 
-                    const open = more.classList.toggle("is-open");
+            .shadow-layer {
+                position: absolute;
+                width: 33px;
+                height: 45px;
+                top: -2px;
+                left: -2px;
+                opacity: .35;
+                background: linear-gradient(135deg, var(--hap-purple), #ffffff55);
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+                border-radius: 6px 6px 0 0;
+            }
 
-                    moreToggle.setAttribute(
-                        "aria-expanded",
-                        String(open)
-                    );
+            .main-bookmark {
+                position: relative;
+                width: 30px;
+                height: 42px;
+                background: linear-gradient(135deg, var(--hap-purple), #d94dff);
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+                border-radius: 6px 6px 0 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2;
+                box-shadow: 0 7px 16px rgba(188, 27, 231, .30);
+            }
 
+            .haproven-icon svg {
+                width: 32px;
+                height: 32px;
+                margin-right: -4px;
+                fill: none;
+            }
+
+            .path-line {
+                stroke: #fff;
+                stroke-width: 6;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                stroke-dasharray: 260;
+                stroke-dashoffset: 260;
+                animation: hapDraw 2.8s ease-in-out infinite;
+            }
+
+            .brand-bar {
+                min-height: 30px;
+                padding: 2px 7px;
+                display: flex;
+                align-items: center;
+                margin-left: -5px;
+                border-radius: 0 8px 8px 0;
+                border: 2px solid var(--hap-purple);
+                border-left: none;
+                background: rgba(252, 252, 252, .88);
+                backdrop-filter: blur(10px);
+            }
+
+            .brand-text {
+                display: flex;
+                flex-direction: column;
+                line-height: 1;
+            }
+
+            .brand-text strong {
+                font-size: 11px;
+                font-weight: 900;
+                color: #000;
+                letter-spacing: .25px;
+            }
+
+            .brand-text small {
+                font-size: 8px;
+                font-weight: 600;
+                opacity: .7;
+                margin-top: 2px;
+                letter-spacing: .3px;
+                text-transform: uppercase;
+            }
+
+            .haproven-brand:hover .main-bookmark {
+                box-shadow:
+                    0 0 18px rgba(188, 27, 231, .55),
+                    0 7px 20px rgba(188, 27, 231, .25);
+            }
+
+            .haproven-brand.icon-only .brand-bar {
+                display: none;
+            }
+
+            @keyframes hapDraw {
+                0% {
+                    stroke-dashoffset: 260;
+                    opacity: .6;
                 }
-
-            });
-
-            /* DESKTOP HOVER */
-
-            more?.addEventListener("mouseenter", () => {
-
-                if (window.matchMedia("(min-width: 851px)").matches) {
-
-                    moreToggle?.setAttribute("aria-expanded", "true");
-
+                50% {
+                    stroke-dashoffset: 0;
+                    opacity: 1;
                 }
-
-            });
-
-            more?.addEventListener("mouseleave", () => {
-
-                if (window.matchMedia("(min-width: 851px)").matches) {
-
-                    moreToggle?.setAttribute("aria-expanded", "false");
-
+                100% {
+                    stroke-dashoffset: -260;
+                    opacity: .6;
                 }
+            }
+        `;
 
-            });
-
-            /* =====================================
-               NAVIGATION CLICK
-            ===================================== */
-
-            menu?.addEventListener("click", event => {
-
-                if (event.target.closest(".nav-link")) {
-
-                    closeMenu();
-                    closeMore();
-
-                }
-
-            });
-
-            /* =====================================
-               OUTSIDE CLICK
-            ===================================== */
-
-            document.addEventListener("click", event => {
-
-                if (!header.contains(event.target)) {
-
-                    closeMenu();
-                    closeMore();
-
-                }
-
-            });
-
-            /* =====================================
-               ESCAPE KEY
-            ===================================== */
-
-            document.addEventListener("keydown", event => {
-
-                if (event.key === "Escape") {
-
-                    closeMenu();
-                    closeMore();
-
-                }
-
-            });
-
-            /* =====================================
-               THEME TOGGLE
-            ===================================== */
-
-            themeToggle?.addEventListener("click", () => {
-
-                const dark =
-                    document.documentElement.classList.toggle("dark");
-
-                themeToggle.setAttribute(
-                    "aria-label",
-                    dark ? "Switch to light theme" : "Switch to dark theme"
-                );
-
-            });
-
+            document.head.appendChild(style);
         }
 
-        /* =====================================
-           EXTERNAL HEADER DETECTION
-        ===================================== */
+        // Brand HTML
+        function initBrand(el) {
+            if (el.dataset.initialized === "true") return;
+            el.dataset.initialized = "true";
 
-        if (document.getElementById("siteHeader")) {
+            const brandName = el.dataset.name || "Haproven";
+            const parts = brandName.split(" by ");
 
-            initHeader();
+            let finalName = `<strong>${parts[0]}</strong>`;
 
-        } else {
+            if (parts.length > 1) {
+                finalName += `<small>by ${parts.slice(1).join(" by ")}</small>`;
+            }
 
-            const observer = new MutationObserver(() => {
+            el.innerHTML = `
+            <div class="haproven-icon">
+                <div class="shadow-layer"></div>
+                <div class="main-bookmark">
+                    <svg viewBox="0 0 100 100">
+                        <path class="path-line"
+                            d="M10 0 L10 70 A10 10 0 0 0 30 70 L30 20 A10 10 0 0 1 50 20 L50 70 A16 9 0 0 0 70 80 A13 20 0 0 1 80 94 L100 95"
+                        />
+                    </svg>
+                </div>
+            </div>
 
-                if (document.getElementById("siteHeader")) {
+            <div class="brand-bar">
+                <span class="brand-text">${finalName}</span>
+            </div>
+        `;
+        }
 
-                    initHeader();
+        const brands = root.matches(".haproven-brand")
+            ? [root]
+            : root.querySelectorAll(".haproven-brand");
 
-                    observer.disconnect();
+        brands.forEach(initBrand);
 
+    })(document.currentScript.__componentRoot);
+</script>
+
+
+
+
+
+<!-- HAPROVEN HEADER SYSTEM — V7.1 -->
+<!-- 
+<script>
+    /*!
+     * =====================================================
+     * HAPROVEN HEADER SYSTEM
+     * Version: 7.2.0
+     *
+     * Dynamic Components • JSON • Navigation • Theme
+     * Language • Audio • Ecosystem • Social • Menus
+     * =====================================================
+     */
+
+    (() => {
+        "use strict";
+
+        /* =====================================================
+           01. VERSION GUARD
+        ===================================================== */
+
+        if (window.HaprovenHeader?.version === "7.2") {
+            window.HaprovenHeader.init();
+            return;
+        }
+
+        /* =====================================================
+           02. CONFIGURATION
+        ===================================================== */
+
+        const CONFIG = {
+            navigation: [
+                "/assets/json/side-link.json"
+            ],
+
+            hub: [
+                "https://raw.githubusercontent.com/codersusheel/haprobase/main/external/json/hub-menu.json"
+            ],
+
+            storage: {
+                theme: "theme",
+                language: "lang"
+            },
+
+            mobileBreakpoint: 1024,
+            scrollThreshold: 80,
+            hideOnScroll: true,
+
+            audio: {
+                selector: "main",
+                rate: 0.95,
+                pitch: 1,
+                volume: 1,
+                chunkLength: 180
+            },
+
+            // false = hide all internal console messages
+            debug: false
+        };
+
+        /* =====================================================
+           03. STATE
+        ===================================================== */
+
+        const state = {
+            header: null,
+            controller: null,
+            observer: null,
+
+            language: readStorage(CONFIG.storage.language) === "hi"
+                ? "hi"
+                : "en",
+
+            data: {
+                navigation: null,
+                hub: null
+            },
+
+            requests: {
+                navigation: null,
+                hub: null
+            },
+
+            requestVersion: {
+                navigation: 0,
+                hub: 0
+            },
+
+            audio: {
+                active: false,
+                token: 0,
+                chunks: [],
+                index: 0
+            },
+
+            lastScroll: window.scrollY || 0
+        };
+
+        const englishText = new WeakMap();
+
+        /* =====================================================
+           04. STORAGE
+        ===================================================== */
+
+        function readStorage(key) {
+            try {
+                return localStorage.getItem(key);
+            } catch {
+                return null;
+            }
+        }
+
+        function saveStorage(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch (error) {
+                log("Storage", "LocalStorage unavailable", error);
+            }
+        }
+
+        /* =====================================================
+           05. DEBUG LOGGER
+        ===================================================== */
+
+        function log(feature, message, error = null) {
+            if (!CONFIG.debug) return;
+
+            const prefix = `[Haproven Header / ${feature}]`;
+
+            if (error) {
+                console.warn(prefix, message, error);
+            } else {
+                console.info(prefix, message);
+            }
+        }
+
+        /* =====================================================
+           06. DOM HELPERS
+        ===================================================== */
+
+        function $(selector, root = document) {
+            return root.querySelector(selector);
+        }
+
+        function $$(selector, root = document) {
+            return [...root.querySelectorAll(selector)];
+        }
+
+        /* =====================================================
+           07. URL HELPERS
+        ===================================================== */
+
+        function safeURL(value) {
+            if (
+                typeof value !== "string" ||
+                !value.trim()
+            ) {
+                return null;
+            }
+
+            if (value.trim() === "#") return "#";
+
+            try {
+                const url = new URL(value.trim(), location.href);
+
+                if (!["http:", "https:"].includes(url.protocol)) {
+                    return null;
                 }
 
+                return url.href;
+
+            } catch {
+                return null;
+            }
+        }
+
+        function setLink(anchor, value) {
+            const url = safeURL(value);
+
+            if (!url) return false;
+
+            anchor.href = url;
+
+            if (url !== "#") {
+                const parsed = new URL(url);
+
+                if (parsed.origin !== location.origin) {
+                    anchor.target = "_blank";
+                    anchor.rel = "noopener noreferrer";
+                }
+            }
+
+            return true;
+        }
+
+        function normalizePath(path) {
+            let value = String(path || "/")
+                .replace(/\/index\.html$/i, "/")
+                .replace(/\/+/g, "/");
+
+            if (value.length > 1) {
+                value = value.replace(/\/$/, "");
+            }
+
+            return value;
+        }
+
+        function isActive(value) {
+            const href = safeURL(value);
+
+            if (!href || href === "#") return false;
+
+            const target = new URL(href);
+
+            return (
+                target.origin === location.origin &&
+                normalizePath(target.pathname) ===
+                normalizePath(location.pathname) &&
+                (!target.hash || target.hash === location.hash)
+            );
+        }
+
+        /* =====================================================
+           08. ICON HELPER
+        ===================================================== */
+
+        function icon(name = "fa-link") {
+            const element = document.createElement("i");
+            const value = String(name).trim();
+
+            element.className =
+                value.includes(" ") || value.startsWith("ri-")
+                    ? value
+                    : value.startsWith("fa-")
+                        ? `fa-solid ${value}`
+                        : value;
+
+            element.setAttribute("aria-hidden", "true");
+
+            return element;
+        }
+
+        /* =====================================================
+           09. JSON VALIDATORS
+        ===================================================== */
+
+        function validateNavigation(data) {
+            return (
+                data &&
+                typeof data === "object" &&
+                Array.isArray(data.navigation_system)
+            );
+        }
+
+        function validateHub(data) {
+            return (
+                data &&
+                typeof data === "object" &&
+                (
+                    Array.isArray(data["hub-menu"]) ||
+                    Array.isArray(data.social_links) ||
+                    typeof data.liveText === "string"
+                )
+            );
+        }
+
+        /* =====================================================
+           10. JSON FETCH ENGINE
+           - Validates HTTP status
+           - Validates JSON content
+           - Supports multiple fallback URLs
+           - Avoids noisy console messages
+        ===================================================== */
+
+        async function fetchSources(sources, validate) {
+            let lastError = null;
+
+            for (const source of sources) {
+                try {
+                    const response = await fetch(source, {
+                        method: "GET",
+                        cache: "no-cache",
+                        headers: {
+                            Accept: "application/json"
+                        }
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    const contentType =
+                        response.headers.get("content-type") || "";
+
+                    const text = await response.text();
+
+                    if (!text.trim()) {
+                        throw new Error("Empty JSON response");
+                    }
+
+                    let data;
+
+                    try {
+                        data = JSON.parse(text);
+                    } catch {
+                        throw new Error(
+                            "Invalid JSON response. Check the JSON file."
+                        );
+                    }
+
+                    if (!validate(data)) {
+                        throw new Error(
+                            "JSON structure does not match the expected format."
+                        );
+                    }
+
+                    // No success console log.
+                    return data;
+
+                } catch (error) {
+                    lastError = error;
+
+                    log(
+                        "JSON",
+                        `Source unavailable: ${source}`,
+                        error
+                    );
+                }
+            }
+
+            throw lastError ||
+            new Error("No valid JSON source available");
+        }
+
+        /* =====================================================
+           11. CENTRAL DATA MANAGER
+           Prevents duplicate requests.
+        ===================================================== */
+
+        function getData(type, force = false) {
+            if (!CONFIG[type]) {
+                return Promise.reject(
+                    new Error(`Unknown data type: ${type}`)
+                );
+            }
+
+            if (!force && state.data[type]) {
+                return Promise.resolve(state.data[type]);
+            }
+
+            if (!force && state.requests[type]) {
+                return state.requests[type];
+            }
+
+            if (force) {
+                state.requests[type] = null;
+                state.data[type] = null;
+            }
+
+            const version = ++state.requestVersion[type];
+
+            const validator = type === "navigation"
+                ? validateNavigation
+                : validateHub;
+
+            const request = fetchSources(
+                CONFIG[type],
+                validator
+            ).then(data => {
+                // Ignore outdated requests.
+                if (state.requestVersion[type] !== version) {
+                    return state.data[type] || data;
+                }
+
+                state.data[type] = data;
+
+                return data;
+
+            }).finally(() => {
+                if (state.requests[type] === request) {
+                    state.requests[type] = null;
+                }
             });
 
-            observer.observe(document.body, {
-                childList: true,
-                subtree: true
+            state.requests[type] = request;
+
+            return request;
+        }
+
+        /* =====================================================
+           12. NAVIGATION LINK CREATOR
+        ===================================================== */
+
+        function makeNavLink(item, className = "", dropdown = false) {
+            if (!item || typeof item !== "object") {
+                return null;
+            }
+
+            const anchor = document.createElement("a");
+
+            const href =
+                item.url ||
+                item.href ||
+                (dropdown ? "#" : null);
+
+            if (!setLink(anchor, href)) return null;
+
+            if (className) {
+                anchor.className = className;
+            }
+
+            if (item.icon) {
+                anchor.appendChild(icon(item.icon));
+            }
+
+            const label = document.createElement("span");
+
+            label.textContent =
+                item.name ||
+                item.title ||
+                "Untitled";
+
+            anchor.appendChild(label);
+
+            if (isActive(href)) {
+                anchor.classList.add("active");
+                anchor.setAttribute("aria-current", "page");
+            }
+
+            return anchor;
+        }
+
+        /* =====================================================
+           13. NAVIGATION ITEM
+        ===================================================== */
+
+        function makeNavItem(item, mobile = false) {
+            if (!item || typeof item !== "object") {
+                return null;
+            }
+
+            const children = Array.isArray(item.dropdown_items)
+                ? item.dropdown_items
+                : [];
+
+            const isDropdown = children.length > 0;
+
+            const li = document.createElement("li");
+
+            li.className = mobile
+                ? "mobile-nav-item"
+                : "nav-item";
+
+            const link = makeNavLink(
+                item,
+                isDropdown ? "dropdown-toggle" : "nav-link",
+                isDropdown
+            );
+
+            if (!link) return null;
+
+            li.appendChild(link);
+
+            if (!isDropdown) return li;
+
+            li.classList.add("dropdown");
+
+            const submenu = document.createElement("ul");
+
+            submenu.className = "dropdown-menu";
+
+            children.forEach(child => {
+                const childLink = makeNavLink(child);
+
+                if (!childLink) return;
+
+                const childLi = document.createElement("li");
+
+                if (mobile) {
+                    childLi.className = "mobile-sub-item";
+                }
+
+                childLi.appendChild(childLink);
+                submenu.appendChild(childLi);
             });
 
+            if (!submenu.children.length) {
+                li.classList.remove("dropdown");
+                link.classList.remove("dropdown-toggle");
+
+                return li;
+            }
+
+            link.classList.add("dropdown-toggle");
+
+            link.setAttribute("aria-expanded", "false");
+
+            link.appendChild(icon("fa-chevron-down"));
+
+            li.appendChild(submenu);
+
+            if (submenu.querySelector(".active")) {
+                li.classList.add("has-active-child");
+
+                if (mobile) {
+                    li.classList.add("open");
+
+                    link.setAttribute("aria-expanded", "true");
+                }
+            }
+
+            return li;
+        }
+
+        /* =====================================================
+           14. RENDER NAVIGATION
+           Existing HTML remains if JSON is unavailable.
+        ===================================================== */
+
+        function renderNavigation(data) {
+            if (!validateNavigation(data)) return;
+
+            const desktop = $("#header-links");
+            const mobile = $("#mobile-sidebar");
+
+            if (!desktop && !mobile) return;
+
+            const desktopFragment =
+                document.createDocumentFragment();
+
+            const mobileFragment =
+                document.createDocumentFragment();
+
+            data.navigation_system.forEach(category => {
+                const items = Array.isArray(category?.items)
+                    ? category.items
+                    : [];
+
+                items.forEach(item => {
+                    const placements = Array.isArray(item.placements)
+                        ? item.placements
+                        : [];
+
+                    if (placements.includes("header")) {
+                        const element = makeNavItem(item, false);
+
+                        if (element) {
+                            desktopFragment.appendChild(element);
+                        }
+                    }
+
+                    if (placements.includes("sidebar_mobile")) {
+                        const element = makeNavItem(item, true);
+
+                        if (element) {
+                            mobileFragment.appendChild(element);
+                        }
+                    }
+                });
+            });
+
+            if (desktop && desktopFragment.childNodes.length) {
+                desktop.replaceChildren(desktopFragment);
+            }
+
+            if (mobile && mobileFragment.childNodes.length) {
+                mobile.replaceChildren(mobileFragment);
+            }
+        }
+
+        async function loadNavigation() {
+            if (
+                !$("#header-links") &&
+                !$("#mobile-sidebar")
+            ) {
+                return;
+            }
+
+            try {
+                const data = await getData("navigation");
+
+                renderNavigation(data);
+
+            } catch (error) {
+                // Keep existing navigation HTML.
+                log(
+                    "Navigation",
+                    "Using existing HTML navigation",
+                    error
+                );
+            }
+        }
+
+        /* =====================================================
+           15. HAPROVEN ECOSYSTEM
+           Target: #by-haproven
+        ===================================================== */
+
+        async function loadEcosystem() {
+            const container = $("#by-haproven");
+
+            if (!container) return;
+
+            try {
+                const data = await getData("hub");
+
+                const items = data["hub-menu"];
+
+                if (!Array.isArray(items)) return;
+
+                const fragment =
+                    document.createDocumentFragment();
+
+                items.forEach(item => {
+                    if (!item?.name || !item?.url) return;
+
+                    const li = document.createElement("li");
+
+                    const anchor = document.createElement("a");
+
+                    if (!setLink(anchor, item.url)) return;
+
+                    anchor.className = "member-box";
+
+                    const imageURL = safeURL(item.img);
+
+                    if (imageURL && imageURL !== "#") {
+                        const image = document.createElement("img");
+
+                        image.src = imageURL;
+                        image.alt = item.name;
+                        image.loading = "lazy";
+
+                        anchor.appendChild(image);
+                    }
+
+                    const label = document.createElement("span");
+
+                    label.textContent = item.name;
+
+                    anchor.appendChild(label);
+                    li.appendChild(anchor);
+
+                    fragment.appendChild(li);
+                });
+
+                if (fragment.childNodes.length) {
+                    container.replaceChildren(fragment);
+                }
+
+            } catch (error) {
+                log(
+                    "Ecosystem",
+                    "Keeping existing HTML",
+                    error
+                );
+            }
+        }
+
+        /* =====================================================
+           16. SOCIAL LINKS
+           Target: #header .haproven-sosal-links
+        ===================================================== */
+
+        async function loadSocial() {
+            const containers =
+                $$("#header .haproven-sosal-links");
+
+            if (!containers.length) return;
+
+            try {
+                const data = await getData("hub");
+
+                if (!Array.isArray(data.social_links)) return;
+
+                containers.forEach(container => {
+                    const fragment =
+                        document.createDocumentFragment();
+
+                    const isList = container.tagName === "UL";
+
+                    data.social_links.forEach(item => {
+                        if (
+                            !item ||
+                            item.is_active === false ||
+                            !item.platform ||
+                            !item.url ||
+                            !item.icon
+                        ) {
+                            return;
+                        }
+
+                        const url = safeURL(item.url);
+
+                        if (!url || url === "#") return;
+
+                        const anchor = document.createElement("a");
+
+                        anchor.href = url;
+                        anchor.target = "_blank";
+                        anchor.rel = "noopener noreferrer";
+
+                        anchor.className = "social-link-item";
+                        anchor.title = item.platform;
+
+                        anchor.setAttribute(
+                            "aria-label",
+                            item.platform
+                        );
+
+                        const socialIcon = icon(item.icon);
+
+                        if (item.color) {
+                            socialIcon.style.color = item.color;
+
+                            anchor.style.setProperty(
+                                "--icon-color",
+                                item.color
+                            );
+                        }
+
+                        anchor.appendChild(socialIcon);
+
+                        if (isList) {
+                            const li = document.createElement("li");
+
+                            li.appendChild(anchor);
+
+                            fragment.appendChild(li);
+
+                        } else {
+                            fragment.appendChild(anchor);
+                        }
+                    });
+
+                    if (fragment.childNodes.length) {
+                        container.replaceChildren(fragment);
+                    }
+                });
+
+            } catch (error) {
+                log(
+                    "Social",
+                    "Keeping existing HTML",
+                    error
+                );
+            }
+        }
+
+        /* =====================================================
+           17. LIVE TEXT
+        ===================================================== */
+
+        async function loadLiveText() {
+            const element = $("#live-text");
+
+            if (!element) return;
+
+            try {
+                const data = await getData("hub");
+
+                if (typeof data.liveText === "string") {
+                    element.textContent = data.liveText;
+                }
+
+            } catch (error) {
+                log("LiveText", "Using existing text", error);
+            }
+        }
+
+        /* =====================================================
+           18. THEME SYSTEM
+        ===================================================== */
+
+        function preferredTheme() {
+            const saved = readStorage(CONFIG.storage.theme);
+
+            if (saved === "dark" || saved === "light") {
+                return saved;
+            }
+
+            return window.matchMedia?.(
+                "(prefers-color-scheme: dark)"
+            ).matches
+                ? "dark"
+                : "light";
+        }
+
+        function updateThemeButton() {
+            const button = $("#theme-toggle");
+
+            if (!button) return;
+
+            const dark =
+                document.body.classList.contains("dark-mode");
+
+            const sun = $(".sun", button);
+            const moon = $(".moon", button);
+
+            if (sun) {
+                sun.style.display = dark ? "none" : "inline";
+            }
+
+            if (moon) {
+                moon.style.display = dark ? "inline" : "none";
+            }
+        }
+
+        function setTheme(mode, save = true) {
+            const dark = mode === "dark";
+
+            document.body.classList.toggle("dark-mode", dark);
+
+            document.documentElement.classList.toggle(
+                "dark",
+                dark
+            );
+
+            document.documentElement.dataset.theme =
+                dark ? "dark" : "light";
+
+            if (save) {
+                saveStorage(
+                    CONFIG.storage.theme,
+                    dark ? "dark" : "light"
+                );
+            }
+
+            updateThemeButton();
+        }
+
+        function toggleTheme() {
+            setTheme(
+                document.body.classList.contains("dark-mode")
+                    ? "light"
+                    : "dark"
+            );
+        }
+
+        /* =====================================================
+           19. LANGUAGE SYSTEM
+        ===================================================== */
+
+        function applyLanguage(root = document) {
+            const elements = [];
+
+            if (
+                root instanceof Element &&
+                root.matches("[data-hi]")
+            ) {
+                elements.push(root);
+            }
+
+            root.querySelectorAll?.("[data-hi]").forEach(element => {
+                elements.push(element);
+            });
+
+            elements.forEach(element => {
+                if (!englishText.has(element)) {
+                    englishText.set(
+                        element,
+                        element.getAttribute("data-en") ??
+                        element.textContent
+                    );
+                }
+
+                element.textContent =
+                    state.language === "hi"
+                        ? element.getAttribute("data-hi") || ""
+                        : englishText.get(element);
+            });
+
+            document.documentElement.lang = state.language;
+
+            $$("#langBtn").forEach(button => {
+                button.textContent =
+                    state.language === "hi"
+                        ? "Eng."
+                        : "हिंदी";
+            });
+        }
+
+        function toggleLanguage() {
+            state.language =
+                state.language === "hi"
+                    ? "en"
+                    : "hi";
+
+            saveStorage(
+                CONFIG.storage.language,
+                state.language
+            );
+
+            stopAudio();
+            applyLanguage();
+        }
+
+        /* =====================================================
+           20. AUDIO READER
+        ===================================================== */
+
+        function audioSupported() {
+            return (
+                "speechSynthesis" in window &&
+                "SpeechSynthesisUtterance" in window
+            );
+        }
+
+        function chooseVoice() {
+            const voices = speechSynthesis.getVoices();
+
+            const preferred =
+                state.language === "hi"
+                    ? "hi-IN"
+                    : "en-IN";
+
+            return (
+                voices.find(voice => voice.lang === preferred) ||
+                voices.find(voice =>
+                    voice.lang.startsWith(state.language)
+                ) ||
+                voices.find(voice =>
+                    voice.lang.startsWith("en")
+                ) ||
+                voices[0] ||
+                null
+            );
+        }
+
+        function updateAudioButton() {
+            const button = $("#main-audio-button");
+
+            if (!button) return;
+
+            const playing = state.audio.active;
+
+            const iconElement = $("i", button);
+            const label = $("span", button);
+
+            if (iconElement) {
+                iconElement.className = playing
+                    ? "fa-solid fa-stop"
+                    : "fa-solid fa-volume-low";
+            }
+
+            if (label) {
+                label.textContent = playing
+                    ? "Stop"
+                    : "Audio";
+            }
+
+            button.classList.toggle(
+                "audio-playing",
+                playing
+            );
+
+            button.setAttribute(
+                "aria-label",
+                playing ? "Stop audio" : "Read page"
+            );
+        }
+
+        function splitText(text, maxLength) {
+            const sentences =
+                text.match(/[^.!?।]+[.!?।]*/g) || [text];
+
+            const chunks = [];
+
+            let current = "";
+
+            sentences.forEach(sentence => {
+                const words = sentence.trim().split(/\s+/);
+
+                words.forEach(word => {
+                    if (!word) return;
+
+                    if (
+                        (current + " " + word).trim().length >
+                        maxLength
+                    ) {
+                        if (current) {
+                            chunks.push(current.trim());
+                        }
+
+                        current = word;
+
+                    } else {
+                        current +=
+                            (current ? " " : "") + word;
+                    }
+                });
+            });
+
+            if (current.trim()) {
+                chunks.push(current.trim());
+            }
+
+            return chunks;
+        }
+
+        function stopAudio() {
+            state.audio.token++;
+            state.audio.active = false;
+            state.audio.chunks = [];
+            state.audio.index = 0;
+
+            if (audioSupported()) {
+                speechSynthesis.cancel();
+            }
+
+            updateAudioButton();
+        }
+
+        function speakNext(token) {
+            if (
+                !state.audio.active ||
+                token !== state.audio.token
+            ) {
+                return;
+            }
+
+            if (
+                state.audio.index >=
+                state.audio.chunks.length
+            ) {
+                stopAudio();
+                return;
+            }
+
+            const text =
+                state.audio.chunks[state.audio.index++];
+
+            const speech =
+                new SpeechSynthesisUtterance(text);
+
+            const voice = chooseVoice();
+
+            speech.lang =
+                state.language === "hi"
+                    ? "hi-IN"
+                    : "en-IN";
+
+            if (voice) {
+                speech.voice = voice;
+                speech.lang = voice.lang;
+            }
+
+            speech.rate = CONFIG.audio.rate;
+            speech.pitch = CONFIG.audio.pitch;
+            speech.volume = CONFIG.audio.volume;
+
+            speech.onend = () => speakNext(token);
+
+            speech.onerror = event => {
+                if (token !== state.audio.token) return;
+
+                log("Audio", `Speech error: ${event.error}`);
+
+                stopAudio();
+            };
+
+            speechSynthesis.speak(speech);
+        }
+
+        function toggleAudio() {
+            if (!audioSupported()) {
+                log("Audio", "Speech synthesis not supported");
+                return;
+            }
+
+            if (state.audio.active) {
+                stopAudio();
+                return;
+            }
+
+            const main = $(CONFIG.audio.selector);
+
+            if (!main) {
+                log("Audio", "Main content not found");
+                return;
+            }
+
+            const text = (
+                main.innerText ||
+                main.textContent ||
+                ""
+            ).replace(/\s+/g, " ").trim();
+
+            if (!text) {
+                log("Audio", "No readable text found");
+                return;
+            }
+
+            stopAudio();
+
+            state.audio.chunks = splitText(
+                text,
+                CONFIG.audio.chunkLength
+            );
+
+            state.audio.index = 0;
+            state.audio.active = true;
+
+            const token = state.audio.token;
+
+            updateAudioButton();
+
+            speakNext(token);
+        }
+
+        /* =====================================================
+           21. BRAND LOGO CSS
+        ===================================================== */
+
+        function injectBrandCSS() {
+            if ($("#haproven-brand-style")) return;
+
+            const style = document.createElement("style");
+
+            style.id = "haproven-brand-style";
+
+            style.textContent = `
+            .haproven-brand {
+                display: flex;
+                align-items: center;
+                width: max-content;
+                cursor: pointer;
+                user-select: none;
+            }
+
+            .haproven-icon {
+                position: relative;
+                width: 36px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .shadow-layer {
+                position: absolute;
+                width: 33px;
+                height: 45px;
+                top: -2px;
+                left: -2px;
+                opacity: .35;
+                background: linear-gradient(
+                    135deg,
+                    #bc1be7,
+                    #ffffff55
+                );
+                clip-path: polygon(
+                    0 0,
+                    100% 0,
+                    100% 100%,
+                    50% 88%,
+                    0 100%
+                );
+                border-radius: 6px 6px 0 0;
+            }
+
+            .main-bookmark {
+                position: relative;
+                width: 30px;
+                height: 42px;
+                background: linear-gradient(
+                    135deg,
+                    #bc1be7,
+                    #d94dff
+                );
+                clip-path: polygon(
+                    0 0,
+                    100% 0,
+                    100% 100%,
+                    50% 88%,
+                    0 100%
+                );
+                border-radius: 6px 6px 0 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2;
+                box-shadow: 0 7px 16px
+                    rgba(188, 27, 231, .30);
+            }
+
+            .haproven-icon svg {
+                width: 32px;
+                height: 32px;
+                margin-right: -4px;
+                fill: none;
+            }
+
+            .path-line {
+                stroke: #fff;
+                stroke-width: 6;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                stroke-dasharray: 260;
+                stroke-dashoffset: 260;
+                animation: hapDraw 2.8s ease-in-out infinite;
+            }
+
+            .brand-bar {
+                min-height: 30px;
+                padding: 2px 7px;
+                display: flex;
+                align-items: center;
+                margin-left: -2px;
+                border-radius: 0 8px 8px 0;
+                border: 2px solid #bc1be7;
+                border-left: none;
+                backdrop-filter: blur(10px);
+                background: var(--bg,#dddcdc);
+            }
+
+            .brand-text {
+                display: flex;
+                flex-direction: column;
+                line-height: 1;
+            }
+
+            .brand-text strong {
+                color: var(--texth,#000);
+
+                font-size: 11px;
+                font-weight: 900;
+                letter-spacing: .25px;
+            }
+
+            .brand-text small {
+                font-size: 8px;
+                font-weight: 600;
+                opacity: .7;
+                margin-top: 2px;
+                text-transform: uppercase;
+                color:var(--text,#111);
+            }
+
+            .haproven-brand.icon-only .brand-bar {
+                display: none;
+            }
+
+            @keyframes hapDraw {
+                0% {
+                    stroke-dashoffset: 260;
+                    opacity: .6;
+                }
+
+                50% {
+                    stroke-dashoffset: 0;
+                    opacity: 1;
+                }
+
+                100% {
+                    stroke-dashoffset: -260;
+                    opacity: .6;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .path-line {
+                    animation: none;
+                    stroke-dashoffset: 0;
+                }
+            }
+        `;
+
+            document.head.appendChild(style);
+        }
+
+        /* =====================================================
+           22. BRAND LOGO INITIALIZER
+        ===================================================== */
+
+        function initBrand() {
+            const brands = $$("#header .haproven-brand");
+
+            if (!brands.length) return;
+
+            injectBrandCSS();
+
+            brands.forEach(element => {
+                if (element.dataset.brandReady === "true") {
+                    return;
+                }
+
+                const fullName =
+                    element.dataset.name || "Haproven";
+
+                const parts =
+                    fullName.split(/\s+by\s+/i);
+
+                const name =
+                    parts[0]?.trim() || "Haproven";
+
+                const by =
+                    parts.slice(1).join(" by ").trim();
+
+                const symbol =
+                    document.createElement("div");
+
+                symbol.className = "haproven-icon";
+
+                const shadow =
+                    document.createElement("div");
+
+                shadow.className = "shadow-layer";
+
+                const bookmark =
+                    document.createElement("div");
+
+                bookmark.className = "main-bookmark";
+
+                bookmark.innerHTML = `
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <path class="path-line"
+                        d="M10 0 L10 70 A10 10 0 0 0 30 70
+                        L30 20 A10 10 0 0 1 50 20
+                        L50 70 A16 9 0 0 0 70 80
+                        A13 20 0 0 1 80 94 L100 95"/>
+                </svg>
+            `;
+
+                symbol.append(shadow, bookmark);
+
+                const bar =
+                    document.createElement("div");
+
+                bar.className = "brand-bar";
+
+                const text =
+                    document.createElement("span");
+
+                text.className = "brand-text";
+
+                const strong =
+                    document.createElement("strong");
+
+                strong.textContent = name;
+
+                text.appendChild(strong);
+
+                if (by) {
+                    const small =
+                        document.createElement("small");
+
+                    small.textContent = `by ${by}`;
+
+                    text.appendChild(small);
+                }
+
+                bar.appendChild(text);
+
+                element.replaceChildren(symbol, bar);
+
+                element.dataset.brandReady = "true";
+            });
+        }
+
+        /* =====================================================
+           23. MENU HELPERS
+        ===================================================== */
+
+        function closeAppsMenu() {
+            $("#teamDropdown")?.classList.remove("active");
+
+            const button = $("#dot6menu");
+
+            button?.classList.remove("active");
+
+            button?.setAttribute("aria-expanded", "false");
+        }
+
+        function closeMobileMenu() {
+            $("#navbar-mobile")?.classList.remove("show");
+
+            const button = $("#mobile-menu-toggle");
+
+            button?.classList.remove("active");
+
+            button?.setAttribute("aria-expanded", "false");
+
+            document.body.style.overflow = "";
+        }
+
+        function closeMenus() {
+            closeAppsMenu();
+            closeMobileMenu();
+        }
+
+        /* =====================================================
+           24. EVENT BINDING
+           Uses AbortController to prevent duplicate listeners.
+        ===================================================== */
+
+        function bindEvents(header) {
+            state.controller?.abort();
+
+            const controller = new AbortController();
+
+            state.controller = controller;
+
+            const { signal } = controller;
+
+            const appsButton = $("#dot6menu", header);
+            const appsMenu = $("#teamDropdown", header);
+
+            const mobileButton =
+                $("#mobile-menu-toggle", header);
+
+            const mobileMenu =
+                $("#navbar-mobile", header);
+
+            /* SIX DOT MENU */
+
+            appsButton?.addEventListener("click", event => {
+                event.preventDefault();
+                event.stopPropagation();
+
+                const open =
+                    !appsMenu?.classList.contains("active");
+
+                closeMobileMenu();
+
+                appsMenu?.classList.toggle("active", open);
+
+                appsButton.classList.toggle("active", open);
+
+                appsButton.setAttribute(
+                    "aria-expanded",
+                    String(open)
+                );
+            }, { signal });
+
+            /* MOBILE MENU */
+
+            function toggleMobileMenu() {
+                if (!mobileMenu) return;
+
+                const open =
+                    !mobileMenu.classList.contains("show");
+
+                closeAppsMenu();
+
+                mobileMenu.classList.toggle("show", open);
+
+                mobileButton?.classList.toggle("active", open);
+
+                mobileButton?.setAttribute(
+                    "aria-expanded",
+                    String(open)
+                );
+
+                document.body.style.overflow =
+                    open ? "hidden" : "";
+            }
+
+            if (mobileButton) {
+                mobileButton.setAttribute("role", "button");
+                mobileButton.setAttribute("tabindex", "0");
+                mobileButton.setAttribute("aria-expanded", "false");
+
+                mobileButton.addEventListener(
+                    "click",
+                    toggleMobileMenu,
+                    { signal }
+                );
+
+                mobileButton.addEventListener("keydown", event => {
+                    if (
+                        event.key === "Enter" ||
+                        event.key === " "
+                    ) {
+                        event.preventDefault();
+                        toggleMobileMenu();
+                    }
+                }, { signal });
+            }
+
+            /* DROPDOWN NAVIGATION */
+
+            header.addEventListener("click", event => {
+                const trigger =
+                    event.target.closest(".dropdown-toggle");
+
+                if (
+                    !trigger ||
+                    !header.contains(trigger)
+                ) {
+                    return;
+                }
+
+                const parent = trigger.closest(".dropdown");
+
+                const submenu =
+                    parent?.querySelector(".dropdown-menu");
+
+                if (!submenu) return;
+
+                event.preventDefault();
+
+                const open =
+                    !parent.classList.contains("open");
+
+                parent.classList.toggle("open", open);
+
+                trigger.setAttribute(
+                    "aria-expanded",
+                    String(open)
+                );
+            }, { signal });
+
+            /* MOBILE LINK CLICK */
+
+            mobileMenu?.addEventListener("click", event => {
+                const link = event.target.closest("a");
+
+                if (
+                    link &&
+                    !link.classList.contains("dropdown-toggle")
+                ) {
+                    closeMobileMenu();
+                }
+            }, { signal });
+
+            /* OUTSIDE CLICK */
+
+            document.addEventListener("click", event => {
+                const target = event.target;
+
+                if (
+                    appsButton &&
+                    appsMenu &&
+                    !appsButton.contains(target) &&
+                    !appsMenu.contains(target)
+                ) {
+                    closeAppsMenu();
+                }
+
+                if (
+                    mobileButton &&
+                    mobileMenu &&
+                    !mobileButton.contains(target) &&
+                    !mobileMenu.contains(target)
+                ) {
+                    closeMobileMenu();
+                }
+            }, { signal });
+
+            /* ESCAPE KEY */
+
+            document.addEventListener("keydown", event => {
+                if (event.key !== "Escape") return;
+
+                closeMenus();
+
+                $$(".dropdown.open", header).forEach(item => {
+                    item.classList.remove("open");
+
+                    $(".dropdown-toggle", item)
+                        ?.setAttribute("aria-expanded", "false");
+                });
+            }, { signal });
+
+            /* RESIZE */
+
+            window.addEventListener("resize", () => {
+                if (
+                    window.innerWidth >
+                    CONFIG.mobileBreakpoint
+                ) {
+                    closeMobileMenu();
+                }
+            }, { signal });
+
+            /* THEME */
+
+            $("#theme-toggle", header)?.addEventListener(
+                "click",
+                event => {
+                    event.preventDefault();
+                    toggleTheme();
+                },
+                { signal }
+            );
+
+            /* LANGUAGE */
+
+            const languageAction =
+                $("#langBtn", header)?.closest(".action-box");
+
+            if (languageAction) {
+                languageAction.removeAttribute("onclick");
+
+                languageAction.addEventListener("click", event => {
+                    event.preventDefault();
+                    toggleLanguage();
+                }, { signal });
+            }
+
+            /* AUDIO */
+
+            $("#main-audio-button", header)?.addEventListener(
+                "click",
+                event => {
+                    event.preventDefault();
+                    toggleAudio();
+                },
+                { signal }
+            );
+
+            /* LOGIN */
+
+            $("#login-action", header)?.addEventListener(
+                "click",
+                event => {
+                    const href =
+                        event.currentTarget.getAttribute("href");
+
+                    if (!href || href === "#") {
+                        event.preventDefault();
+
+                        log(
+                            "Login",
+                            "Configure login URL in header HTML"
+                        );
+                    }
+                },
+                { signal }
+            );
+
+            log("Events", "Header events bound");
+        }
+
+        /* =====================================================
+           25. HEADER SCROLL
+        ===================================================== */
+
+        function handleScroll() {
+            if (!CONFIG.hideOnScroll) return;
+
+            const header = $("#header");
+
+            if (!header) return;
+
+            const current =
+                Math.max(0, window.scrollY || 0);
+
+            if (
+                current > state.lastScroll &&
+                current > CONFIG.scrollThreshold
+            ) {
+                header.classList.add("hide");
+
+            } else if (
+                current < state.lastScroll ||
+                current <= 10
+            ) {
+                header.classList.remove("hide");
+            }
+
+            state.lastScroll = current;
+        }
+
+        /* =====================================================
+           26. INITIALIZE HEADER
+        ===================================================== */
+
+        function init() {
+            const header = $("#header");
+
+            if (!header) {
+                log("Init", "Header not found");
+                return false;
+            }
+
+            if (state.header !== header) {
+                state.controller?.abort();
+
+                state.header = header;
+
+                bindEvents(header);
+
+                log("Init", "New header detected");
+            }
+
+            initBrand();
+
+            updateThemeButton();
+            updateAudioButton();
+
+            applyLanguage(header);
+
+            // Independent loaders.
+            loadNavigation();
+            loadEcosystem();
+            loadSocial();
+            loadLiveText();
+
+            handleScroll();
+
+            return true;
+        }
+
+        /* =====================================================
+           27. RELOAD SYSTEM
+        ===================================================== */
+
+        async function reload(type = "all") {
+            const valid = [
+                "all",
+                "navigation",
+                "hub"
+            ];
+
+            if (!valid.includes(type)) {
+                log("Reload", `Unknown type: ${type}`);
+                return;
+            }
+
+            const tasks = [];
+
+            if (
+                type === "all" ||
+                type === "navigation"
+            ) {
+                tasks.push(
+                    getData("navigation", true)
+                        .then(data => renderNavigation(data))
+                        .catch(error => {
+                            log("Reload", "Navigation reload failed", error);
+                        })
+                );
+            }
+
+            if (
+                type === "all" ||
+                type === "hub"
+            ) {
+                tasks.push(
+                    getData("hub", true)
+                        .then(() => Promise.all([
+                            loadEcosystem(),
+                            loadSocial(),
+                            loadLiveText()
+                        ]))
+                        .catch(error => {
+                            log("Reload", "Hub reload failed", error);
+                        })
+                );
+            }
+
+            return Promise.allSettled(tasks);
+        }
+
+        /* =====================================================
+           28. REPORT / DIAGNOSTICS
+        ===================================================== */
+
+        function report() {
+            return {
+                version: "7.2",
+                headerFound: Boolean($("#header")),
+
+                navigationLoaded:
+                    Boolean(state.data.navigation),
+
+                hubLoaded:
+                    Boolean(state.data.hub),
+
+                language: state.language,
+
+                theme:
+                    document.documentElement.dataset.theme,
+
+                audioPlaying:
+                    state.audio.active,
+
+                elements: {
+                    desktopNav: Boolean($("#header-links")),
+                    mobileNav: Boolean($("#mobile-sidebar")),
+
+                    social: Boolean(
+                        $("#header .haproven-sosal-links")
+                    ),
+
+                    ecosystem: Boolean($("#by-haproven")),
+                    appsMenu: Boolean($("#dot6menu")),
+                    theme: Boolean($("#theme-toggle")),
+                    language: Boolean($("#langBtn")),
+                    audio: Boolean($("#main-audio-button"))
+                }
+            };
+        }
+
+        /* =====================================================
+           29. PUBLIC API
+        ===================================================== */
+
+        const API = {
+            version: "7.2",
+            config: CONFIG,
+
+            init,
+            reload,
+            report,
+
+            navigation: loadNavigation,
+            ecosystem: loadEcosystem,
+            social: loadSocial,
+            liveText: loadLiveText,
+
+            theme: {
+                set: setTheme,
+                toggle: toggleTheme
+            },
+
+            language: {
+                toggle: toggleLanguage,
+                apply: applyLanguage
+            },
+
+            audio: {
+                toggle: toggleAudio,
+                stop: stopAudio
+            },
+
+            menus: {
+                close: closeMenus
+            },
+
+            logo: initBrand
+        };
+
+        window.HaprovenHeader = API;
+
+        /* =====================================================
+           30. COMPATIBILITY FUNCTIONS
+        ===================================================== */
+
+        window.initHeader = init;
+        window.loadHeaderNavigation = loadNavigation;
+        window.loadByHaproven = loadEcosystem;
+        window.loadHeaderSocialLinks = loadSocial;
+        window.loadLiveText = loadLiveText;
+
+        window.toggleLanguage = toggleLanguage;
+        window.applyLanguage = applyLanguage;
+
+        window.toggleTheme = toggleTheme;
+        window.setTheme = setTheme;
+
+        window.startHaprovenLogo = initBrand;
+        window.stopHeaderAudio = stopAudio;
+
+        /* =====================================================
+           31. COMPONENT EVENTS
+        ===================================================== */
+
+        document.addEventListener("sectionLoaded", event => {
+            const detail = event.detail || {};
+
+            if (detail.name === "header") {
+                init();
+                return;
+            }
+
+            const container = detail.container;
+
+            if (container instanceof Element) {
+                applyLanguage(container);
+            }
+
+            if (state.audio.active) {
+                stopAudio();
+            }
+        });
+
+        document.addEventListener("websiteLoaded", () => {
+            init();
+            applyLanguage();
+        });
+
+        /* =====================================================
+           32. NAVIGATION EVENTS
+        ===================================================== */
+
+        window.addEventListener("hashchange", () => {
+            if (state.data.navigation) {
+                renderNavigation(state.data.navigation);
+            }
+        });
+
+        window.addEventListener("popstate", () => {
+            if (state.data.navigation) {
+                renderNavigation(state.data.navigation);
+            }
+        });
+
+        window.addEventListener(
+            "scroll",
+            handleScroll,
+            { passive: true }
+        );
+
+        /* =====================================================
+           33. DYNAMIC HEADER OBSERVER
+        ===================================================== */
+
+        function observeHeader() {
+            if (state.observer) return;
+
+            state.observer = new MutationObserver(() => {
+                const header = $("#header");
+
+                if (
+                    header &&
+                    header !== state.header
+                ) {
+                    log("Observer", "Dynamic header detected");
+
+                    init();
+                }
+            });
+
+            state.observer.observe(
+                document.documentElement,
+                {
+                    childList: true,
+                    subtree: true
+                }
+            );
+        }
+
+        /* =====================================================
+           34. START SYSTEM
+        ===================================================== */
+
+        function start() {
+            setTheme(preferredTheme(), false);
+
+            observeHeader();
+
+            init();
+
+            applyLanguage();
+
+            log("System", "Haproven Header V7.2 started");
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener(
+                "DOMContentLoaded",
+                start,
+                { once: true }
+            );
+        } else {
+            start();
         }
 
     })();
 </script>
+ -->
+
+
+
+
+<script>
+    (function () {
+
+        "use strict";
+
+        /* =========================================================
+           HAPROVEN SMART LOADER
+           External JS / Optimized Version
+        ========================================================= */
+
+        if (window.__HPV_SMART_LOADER__) return;
+        window.__HPV_SMART_LOADER__ = true;
+
+
+        /* =========================================================
+           CONFIG
+        ========================================================= */
+
+        const CONFIG = {
+            BRAND: "Haproven",
+            MIN_VISIBLE_TIME: 160,
+            MAX_VISIBLE_TIME: 6000
+        };
+
+
+        /* =========================================================
+           EARLY CSS
+        ========================================================= */
+
+        const style = document.createElement("style");
+
+        style.id = "hpv-smart-loader-style";
+
+        style.textContent = `
+
+        html.hpv-loading,
+        html.hpv-loading body {
+            background: #000 !important;
+        }
+
+        #hpv-smart-loader {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            z-index: 2147483647;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: all;
+            transition:
+                opacity .18s ease,
+                visibility .18s ease;
+            contain: strict;
+        }
+
+        #hpv-smart-loader.hpv-hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .hpv-loader-center {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: #000;
+        }
+
+        .hpv-loader-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hpv-loader-icon {
+            position: relative;
+            width: 46px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: hpvFloat 1.4s ease-in-out infinite;
+        }
+
+        .hpv-loader-shadow {
+            position: absolute;
+            width: 42px;
+            height: 57px;
+            top: -3px;
+            left: -3px;
+            opacity: .32;
+            background:
+                linear-gradient(
+                    135deg,
+                    #bc1be7,
+                    #ffffff44
+                );
+            clip-path: polygon(
+                0 0,
+                100% 0,
+                100% 100%,
+                50% 88%,
+                0 100%
+            );
+            border-radius: 8px 8px 0 0;
+        }
+
+        .hpv-loader-bookmark {
+            position: relative;
+            width: 38px;
+            height: 53px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                linear-gradient(
+                    135deg,
+                    #bc1be7,
+                    #d94dff
+                );
+            clip-path: polygon(
+                0 0,
+                100% 0,
+                100% 100%,
+                50% 88%,
+                0 100%
+            );
+            border-radius: 7px 7px 0 0;
+            box-shadow:
+                0 0 22px rgba(188,27,231,.42),
+                0 10px 30px rgba(188,27,231,.20);
+        }
+
+        .hpv-loader-icon svg {
+            width: 38px;
+            height: 38px;
+            fill: none;
+        }
+
+        .hpv-loader-path {
+            stroke: #fff;
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 260;
+            stroke-dashoffset: 260;
+            animation:
+                hpvDraw
+                1.5s
+                ease-in-out
+                infinite;
+        }
+
+        .hpv-loader-name {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 92px;
+            padding: 8px 13px 8px 10px;
+            margin-left: -2px;
+            border:
+                1px solid
+                rgba(188,27,231,.72);
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+            background: rgba(12,12,14,.96);
+        }
+
+        .hpv-loader-name strong {
+            color: #fff;
+            font-family:
+                Inter,
+                system-ui,
+                sans-serif;
+            font-size: 12px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .hpv-loader-status {
+            margin-top: 5px;
+            color: rgba(255,255,255,.55);
+            font-family:
+                Inter,
+                system-ui,
+                sans-serif;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .hpv-loader-progress {
+            position: relative;
+            width: 125px;
+            height: 2px;
+            margin-top: 20px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: rgba(255,255,255,.08);
+        }
+
+        .hpv-loader-progress-bar {
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 7%;
+            height: 100%;
+            border-radius: 10px;
+            background:
+                linear-gradient(
+                    90deg,
+                    #bc1be7,
+                    #d94dff
+                );
+            box-shadow:
+                0 0 10px
+                rgba(188,27,231,.8);
+            transition: width .18s ease;
+        }
+
+
+        /* =====================================================
+           OFFLINE
+        ===================================================== */
+
+        #hpv-smart-loader.hpv-offline
+        .hpv-loader-status {
+            color: rgba(255,255,255,.9);
+        }
+
+        #hpv-smart-loader.hpv-offline
+        .hpv-loader-bookmark {
+            background:
+                linear-gradient(
+                    135deg,
+                    #555,
+                    #777
+                );
+            box-shadow: none;
+        }
+
+        #hpv-smart-loader.hpv-offline
+        .hpv-loader-progress-bar {
+            background: #777;
+            box-shadow: none;
+        }
+
+
+        /* =====================================================
+           ANIMATION
+        ===================================================== */
+
+        @keyframes hpvFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+
+        }
+
+        @keyframes hpvDraw {
+
+            0% {
+                stroke-dashoffset: 260;
+                opacity: .9;
+            }
+
+            45% {
+                stroke-dashoffset: 0;
+                opacity: 1;
+            }
+
+            70% {
+                stroke-dashoffset: 0;
+                opacity: 1;
+            }
+
+            100% {
+                stroke-dashoffset: -260;
+                opacity: .55;
+            }
+
+        }
+            
+
+        @media (
+            prefers-reduced-motion: reduce
+        ) {
+
+            .hpv-loader-icon,
+            .hpv-loader-path {
+                animation: none !important;
+            }
+
+        }
+
+    `;
+
+
+        /* =========================================================
+           INJECT CSS
+        ========================================================= */
+
+        if (!document.getElementById(style.id)) {
+
+            if (document.head) {
+
+                document.head.prepend(style);
+
+            } else {
+
+                document.documentElement.prepend(style);
+
+            }
+
+        }
+
+
+        /* =========================================================
+           LOCK PAGE IMMEDIATELY
+        ========================================================= */
+
+        document.documentElement.classList.add(
+            "hpv-loading"
+        );
+
+
+        /* =========================================================
+           STATE
+        ========================================================= */
+
+        let root = null;
+        let status = null;
+        let bar = null;
+
+        let progress = 7;
+
+        let progressTimer = null;
+        let safetyTimer = null;
+
+        let startedAt = 0;
+        let finished = false;
+
+
+        /* =========================================================
+           CREATE LOADER
+        ========================================================= */
+
+        function createLoader() {
+
+            if (root) return;
+
+            root = document.createElement("div");
+
+            root.id = "hpv-smart-loader";
+
+            root.innerHTML = `
+
+            <div class="hpv-loader-center">
+
+                <div class="hpv-loader-brand">
+
+                    <div class="hpv-loader-icon">
+
+                        <div class="hpv-loader-shadow"></div>
+
+                        <div class="hpv-loader-bookmark">
+
+                            <svg
+                                viewBox="0 0 100 100"
+                                aria-hidden="true"
+                            >
+
+                                <path
+                                    class="hpv-loader-path"
+                                    d="
+                                        M10 0 L10 70
+                                        A10 10 0 0 0 30 70
+                                        L30 20
+                                        A10 10 0 0 1 50 20
+                                        L50 70
+                                        A16 9 0 0 0 70 80
+                                        A13 20 0 0 1 80 94
+                                        L100 95
+                                    "
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="hpv-loader-name">
+
+                        <strong>
+                            ${CONFIG.BRAND}
+                        </strong>
+
+                        <small class="hpv-loader-status">
+                            Loading
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hpv-loader-progress">
+
+                    <span
+                        class="hpv-loader-progress-bar"
+                    ></span>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+            /* =====================================================
+               INSERT
+            ===================================================== */
+
+            if (document.body) {
+
+                document.body.prepend(root);
+
+                cacheUI();
+
+            } else {
+
+                document.addEventListener(
+                    "DOMContentLoaded",
+                    function () {
+
+                        if (!root.parentNode) {
+
+                            document.body.prepend(root);
+
+                        }
+
+                        cacheUI();
+
+                    },
+                    { once: true }
+                );
+
+            }
+
+        }
+
+
+        /* =========================================================
+           CACHE UI
+        ========================================================= */
+
+        function cacheUI() {
+
+            if (!root) return;
+
+            status =
+                root.querySelector(
+                    ".hpv-loader-status"
+                );
+
+            bar =
+                root.querySelector(
+                    ".hpv-loader-progress-bar"
+                );
+
+        }
+
+
+        /* =========================================================
+           PROGRESS
+        ========================================================= */
+
+        function setProgress(value) {
+
+            if (!bar) return;
+
+            progress =
+                Math.min(
+                    94,
+                    Math.max(0, value)
+                );
+
+            bar.style.width =
+                progress + "%";
+
+        }
+
+
+        function startProgress() {
+
+            clearInterval(progressTimer);
+
+            progress = 7;
+
+            setProgress(7);
+
+
+            progressTimer = setInterval(
+                function () {
+
+                    if (finished) return;
+
+
+                    if (progress < 50) {
+
+                        progress +=
+                            Math.random() * 3 + 1;
+
+                    } else if (progress < 75) {
+
+                        progress +=
+                            Math.random() * 1.4;
+
+                    } else if (progress < 88) {
+
+                        progress +=
+                            Math.random() * .4;
+
+                    } else {
+
+                        progress +=
+                            Math.random() * .08;
+
+                    }
+
+
+                    setProgress(progress);
+
+                },
+                350
+            );
+
+        }
+
+
+        /* =========================================================
+           SHOW
+        ========================================================= */
+
+        function showLoader() {
+
+            createLoader();
+
+            if (!root) return;
+
+            clearInterval(progressTimer);
+            clearTimeout(safetyTimer);
+
+            finished = false;
+
+            startedAt = Date.now();
+
+
+            root.style.display = "flex";
+
+            root.classList.remove("hpv-hide");
+            root.classList.remove("hpv-offline");
+
+
+            if (status) {
+
+                status.textContent =
+                    navigator.onLine
+                        ? "Loading"
+                        : "No Internet Connection";
+
+            }
+
+
+            document.documentElement.classList.add(
+                "hpv-loading"
+            );
+
+
+            startProgress();
+
+
+            safetyTimer = setTimeout(
+                finishLoader,
+                CONFIG.MAX_VISIBLE_TIME
+            );
+
+        }
+
+
+        /* =========================================================
+           FINISH
+        ========================================================= */
+
+        function finishLoader() {
+
+            if (finished) return;
+
+            finished = true;
+
+            clearInterval(progressTimer);
+            clearTimeout(safetyTimer);
+
+
+            if (!root) return;
+
+
+            const elapsed =
+                Date.now() - startedAt;
+
+
+            const remaining =
+                Math.max(
+                    0,
+                    CONFIG.MIN_VISIBLE_TIME - elapsed
+                );
+
+
+            setTimeout(
+                function () {
+
+                    setProgress(100);
+
+
+                    setTimeout(
+                        function () {
+
+                            root.classList.add(
+                                "hpv-hide"
+                            );
+
+                            document.documentElement.classList.remove(
+                                "hpv-loading"
+                            );
+
+
+                            setTimeout(
+                                function () {
+
+                                    if (root) {
+
+                                        root.style.display =
+                                            "none";
+
+                                    }
+
+                                },
+                                190
+                            );
+
+                        },
+                        40
+                    );
+
+                },
+                remaining
+            );
+
+        }
+
+
+        /* =========================================================
+           INITIAL
+        ========================================================= */
+
+        createLoader();
+
+        showLoader();
+
+
+        /* =========================================================
+           PAGE LOAD
+        ========================================================= */
+
+        if (
+            document.readyState === "complete"
+        ) {
+
+            finishLoader();
+
+        } else {
+
+            window.addEventListener(
+                "load",
+                finishLoader,
+                { once: true }
+            );
+
+        }
+
+
+        /* =========================================================
+           OFFLINE
+        ========================================================= */
+
+        window.addEventListener(
+            "offline",
+            function () {
+
+                if (!root || finished) return;
+
+                root.classList.add(
+                    "hpv-offline"
+                );
+
+                if (status) {
+
+                    status.textContent =
+                        "No Internet Connection";
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           ONLINE
+        ========================================================= */
+
+        window.addEventListener(
+            "online",
+            function () {
+
+                if (!root || finished) return;
+
+                root.classList.remove(
+                    "hpv-offline"
+                );
+
+                if (status) {
+
+                    status.textContent =
+                        "Connection Restored";
+
+                }
+
+                setProgress(
+                    Math.max(progress, 88)
+                );
+
+
+                setTimeout(
+                    function () {
+
+                        if (
+                            !finished &&
+                            status
+                        ) {
+
+                            status.textContent =
+                                "Loading";
+
+                        }
+
+                    },
+                    500
+                );
+
+            }
+        );
+
+
+        /* =========================================================
+           NAVIGATION CHECK
+        ========================================================= */
+
+        function shouldLoad(link) {
+
+            if (
+                !link ||
+                link.tagName !== "A"
+            ) {
+                return false;
+            }
+
+
+            if (
+                link.target === "_blank" ||
+                link.target === "_parent" ||
+                link.target === "_top"
+            ) {
+                return false;
+            }
+
+
+            if (
+                link.hasAttribute("download") ||
+                link.hasAttribute("data-no-loader")
+            ) {
+                return false;
+            }
+
+
+            const copySelector = `
+            [data-copy],
+            [data-copy-text],
+            [data-clipboard],
+            [data-clipboard-text],
+            .copy,
+            .copy-btn,
+            .copy-button,
+            .copy-link,
+            .clipboard,
+            .clipboard-btn,
+            .clipboard-button
+        `;
+
+
+            if (
+                link.matches(copySelector) ||
+                link.closest(copySelector)
+            ) {
+                return false;
+            }
+
+
+            const href =
+                link.getAttribute("href");
+
+
+            if (
+                !href ||
+                href === "#" ||
+                href.trim()
+                    .toLowerCase()
+                    .startsWith("javascript:")
+            ) {
+                return false;
+            }
+
+
+            return true;
+
+        }
+
+
+        /* =========================================================
+           NAVIGATION
+        ========================================================= */
+
+        document.addEventListener(
+            "click",
+            function (event) {
+
+                const link =
+                    event.target.closest("a");
+
+
+                if (!shouldLoad(link)) return;
+
+
+                if (
+                    event.ctrlKey ||
+                    event.metaKey ||
+                    event.shiftKey ||
+                    event.altKey
+                ) {
+                    return;
+                }
+
+
+                let current;
+                let target;
+
+
+                try {
+
+                    current =
+                        new URL(location.href);
+
+                    target =
+                        new URL(
+                            link.href,
+                            location.href
+                        );
+
+                } catch {
+
+                    return;
+
+                }
+
+
+                /* External */
+
+                if (
+                    current.origin !==
+                    target.origin
+                ) {
+                    return;
+                }
+
+
+                /* Same hash */
+
+                if (
+                    current.pathname ===
+                    target.pathname &&
+                    current.search ===
+                    target.search &&
+                    target.hash
+                ) {
+                    return;
+                }
+
+
+                /* Same URL */
+
+                if (
+                    current.href ===
+                    target.href
+                ) {
+                    return;
+                }
+
+
+                /* Real navigation */
+
+                showLoader();
+
+            },
+            true
+        );
+
+
+        /* =========================================================
+           BACK / FORWARD CACHE
+        ========================================================= */
+
+        window.addEventListener(
+            "pageshow",
+            function (event) {
+
+                if (event.persisted) {
+
+                    finishLoader();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           CLEANUP
+        ========================================================= */
+
+        window.addEventListener(
+            "pagehide",
+            function () {
+
+                clearInterval(progressTimer);
+                clearTimeout(safetyTimer);
+
+            }
+        );
+
+
+    })();
+</script>
+
+
+
+
+
+<!-- 
+
+
+<style>
+    :root {
+        --bg: #ffffff;
+        --text: #222222;
+    }
+
+    html[data-theme="dark"] {
+        --bg: #111111;
+        --text: #ffffff;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+        transition: background .3s ease, color .3s ease;
+    }
+
+
+    #theme-toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    #theme-toggle .icon {
+        display: none;
+        font-size: 17px;
+    }
+
+    /* Light Theme */
+    html:not([data-theme="dark"]) #theme-toggle .sun {
+        display: inline-block;
+    }
+
+    /* Dark Theme */
+    html[data-theme="dark"] #theme-toggle .moon {
+        display: inline-block;
+    }
+</style>
+ -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+
+ <script>
+    
+/* ============================================================
+   HAPROVEN LIVE TEXT SYSTEM
+   File: live-text.js
+   Version: 1.0.0
+
+   Independent JSON Loader
+   Dynamic Component Compatible
+   Auto Reload • Validation • Diagnostics
+
+   Target: #live-text
+============================================================ */
+
+(() => {
+
+    "use strict";
+
+    /* ========================================================
+       01. VERSION GUARD
+    ======================================================== */
+
+    if (window.HaprovenLiveText?.version === "1.0") {
+        window.HaprovenLiveText.init();
+        return;
+    }
+
+    /* ========================================================
+       02. CONFIGURATION
+    ======================================================== */
+
+    const CONFIG = {
+
+        sources: [
+            "https://raw.githubusercontent.com/codersusheel/haprobase/main/external/json/hub-menu.json"
+        ],
+
+        selector: "#live-text",
+
+        fetch: {
+            method: "GET",
+            cache: "no-cache",
+            headers: {
+                Accept: "application/json"
+            }
+        },
+
+        retry: true,
+
+        debug: false
+
+    };
+
+    /* ========================================================
+       03. STATE
+    ======================================================== */
+
+    const state = {
+
+        element: null,
+
+        data: null,
+
+        request: null,
+
+        requestVersion: 0,
+
+        observer: null,
+
+        controller: null,
+
+        initialized: false,
+
+        lastText: null
+
+    };
+
+    /* ========================================================
+       04. DEBUG LOGGER
+    ======================================================== */
+
+    function log(message, error = null) {
+
+        if (!CONFIG.debug) return;
+
+        const prefix = "[Haproven LiveText]";
+
+        if (error) {
+            console.warn(prefix, message, error);
+        } else {
+            console.info(prefix, message);
+        }
+
+    }
+
+    /* ========================================================
+       05. DOM HELPER
+    ======================================================== */
+
+    function getElement() {
+
+        return document.querySelector(CONFIG.selector);
+
+    }
+
+    /* ========================================================
+       06. JSON VALIDATOR
+    ======================================================== */
+
+    function validate(data) {
+
+        return (
+            data &&
+            typeof data === "object" &&
+            !Array.isArray(data) &&
+            typeof data.liveText === "string"
+        );
+
+    }
+
+    /* ========================================================
+       07. FETCH ENGINE
+    ======================================================== */
+
+    async function fetchJSON() {
+
+        let lastError = null;
+
+        for (const source of CONFIG.sources) {
+
+            try {
+
+                const response = await fetch(
+                    source,
+                    CONFIG.fetch
+                );
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        `HTTP ${response.status}`
+                    );
+
+                }
+
+                const text = await response.text();
+
+                if (!text.trim()) {
+
+                    throw new Error(
+                        "Empty JSON response"
+                    );
+
+                }
+
+                let data;
+
+                try {
+
+                    data = JSON.parse(text);
+
+                } catch {
+
+                    throw new Error(
+                        "Invalid JSON response"
+                    );
+
+                }
+
+                if (!validate(data)) {
+
+                    throw new Error(
+                        "Invalid liveText JSON structure"
+                    );
+
+                }
+
+                return data;
+
+            } catch (error) {
+
+                lastError = error;
+
+                log(
+                    `Source failed: ${source}`,
+                    error
+                );
+
+            }
+
+        }
+
+        throw (
+            lastError ||
+            new Error("No valid JSON source available")
+        );
+
+    }
+
+    /* ========================================================
+       08. CENTRAL DATA MANAGER
+    ======================================================== */
+
+    function getData(force = false) {
+
+        if (!force && state.data) {
+
+            return Promise.resolve(state.data);
+
+        }
+
+        if (!force && state.request) {
+
+            return state.request;
+
+        }
+
+        const version = ++state.requestVersion;
+
+        const request = fetchJSON()
+
+            .then(data => {
+
+                if (
+                    state.requestVersion !== version
+                ) {
+
+                    return state.data || data;
+
+                }
+
+                state.data = data;
+
+                return data;
+
+            })
+
+            .finally(() => {
+
+                if (state.request === request) {
+
+                    state.request = null;
+
+                }
+
+            });
+
+        state.request = request;
+
+        return request;
+
+    }
+
+    /* ========================================================
+       09. RENDER LIVE TEXT
+    ======================================================== */
+
+    function render(data = state.data) {
+
+        if (!validate(data)) return false;
+
+        const element = getElement();
+
+        if (!element) {
+
+            log("Target element not found");
+
+            return false;
+
+        }
+
+        const text = data.liveText.trim();
+
+        if (!text) {
+
+            log("Live text is empty");
+
+            return false;
+
+        }
+
+        if (state.lastText !== text) {
+
+            element.textContent = text;
+
+            state.lastText = text;
+
+        }
+
+        state.element = element;
+
+        return true;
+
+    }
+
+    /* ========================================================
+       10. LOAD LIVE TEXT
+    ======================================================== */
+
+    async function load(force = false) {
+
+        const element = getElement();
+
+        if (!element) return false;
+
+        try {
+
+            const data = await getData(force);
+
+            return render(data);
+
+        } catch (error) {
+
+            log(
+                "Unable to load live text. Keeping existing HTML.",
+                error
+            );
+
+            return false;
+
+        }
+
+    }
+
+    /* ========================================================
+       11. RELOAD SYSTEM
+    ======================================================== */
+
+    async function reload() {
+
+        state.data = null;
+
+        state.lastText = null;
+
+        return load(true);
+
+    }
+
+    /* ========================================================
+       12. DYNAMIC ELEMENT OBSERVER
+    ======================================================== */
+
+    function observe() {
+
+        if (state.observer) return;
+
+        if (!("MutationObserver" in window)) return;
+
+        state.observer = new MutationObserver(() => {
+
+            const element = getElement();
+
+            if (!element) {
+
+                state.element = null;
+
+                return;
+
+            }
+
+            if (element !== state.element) {
+
+                state.element = element;
+
+                if (state.data) {
+
+                    render(state.data);
+
+                } else {
+
+                    load();
+
+                }
+
+            }
+
+        });
+
+        state.observer.observe(
+            document.documentElement,
+            {
+                childList: true,
+                subtree: true
+            }
+        );
+
+    }
+
+    /* ========================================================
+       13. INITIALIZE
+    ======================================================== */
+
+    function init() {
+
+        const element = getElement();
+
+        if (!element) {
+
+            observe();
+
+            return false;
+
+        }
+
+        state.element = element;
+
+        observe();
+
+        load();
+
+        state.initialized = true;
+
+        log("Live Text initialized");
+
+        return true;
+
+    }
+
+    /* ========================================================
+       14. COMPONENT EVENTS
+    ======================================================== */
+
+    document.addEventListener(
+        "sectionLoaded",
+        event => {
+
+            const detail = event.detail || {};
+
+            const container = detail.container;
+
+            if (
+                container instanceof Element &&
+                (
+                    container.matches(CONFIG.selector) ||
+                    container.querySelector(CONFIG.selector)
+                )
+            ) {
+
+                init();
+
+            }
+
+        }
+    );
+
+    document.addEventListener(
+        "websiteLoaded",
+        init
+    );
+
+    /* ========================================================
+       15. PUBLIC API
+    ======================================================== */
+
+    const API = {
+
+        version: "1.0",
+
+        config: CONFIG,
+
+        init,
+
+        load,
+
+        reload,
+
+        render,
+
+        report() {
+
+            return {
+
+                version: "1.0",
+
+                initialized: state.initialized,
+
+                elementFound: Boolean(getElement()),
+
+                dataLoaded: Boolean(state.data),
+
+                requestActive: Boolean(state.request),
+
+                liveText: state.data?.liveText || null
+
+            };
+
+        }
+
+    };
+
+    window.HaprovenLiveText = API;
+
+    /* ========================================================
+       16. COMPATIBILITY FUNCTIONS
+    ======================================================== */
+
+    window.loadLiveText = load;
+
+    window.reloadLiveText = reload;
+
+    /* ========================================================
+       17. START SYSTEM
+    ======================================================== */
+
+    function start() {
+
+        init();
+
+        log("Haproven Live Text V1.0 started");
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            start,
+            { once: true }
+        );
+
+    } else {
+
+        start();
+
+    }
+
+})();
+
+ </script>
+
+  -->
+
+
+
+
+
+
+
+ <script>
+
+/*!
+ * =====================================================
+ * HAPROVEN HEADER SYSTEM
+ * Version: 7.2.0
+ *
+ * Dynamic Components • JSON • Navigation • Theme
+ * Language • Audio • Ecosystem • Social • Menus
+ * =====================================================
+ */
+
+(() => {
+    "use strict";
+
+    /* =====================================================
+       01. VERSION GUARD
+    ===================================================== */
+
+    if (window.HaprovenHeader?.version === "7.2") {
+        window.HaprovenHeader.init();
+        return;
+    }
+
+    /* =====================================================
+       02. CONFIGURATION
+    ===================================================== */
+
+    const CONFIG = {
+        navigation: [
+            "/assets/json/side-link.json"
+        ],
+
+        hub: [
+            "https://raw.githubusercontent.com/codersusheel/haprobase/main/external/json/hub-menu.json"
+        ],
+
+        storage: {
+            theme: "theme",
+            language: "lang"
+        },
+
+        mobileBreakpoint: 1024,
+        scrollThreshold: 80,
+        hideOnScroll: true,
+
+        audio: {
+            selector: "main",
+            rate: 0.95,
+            pitch: 1,
+            volume: 1,
+            chunkLength: 180
+        },
+
+        // false = hide all internal console messages
+        debug: false
+    };
+
+    /* =====================================================
+       03. STATE
+    ===================================================== */
+
+    const state = {
+        header: null,
+        controller: null,
+        observer: null,
+
+        language: readStorage(CONFIG.storage.language) === "hi"
+            ? "hi"
+            : "en",
+
+        data: {
+            navigation: null,
+            hub: null
+        },
+
+        requests: {
+            navigation: null,
+            hub: null
+        },
+
+        requestVersion: {
+            navigation: 0,
+            hub: 0
+        },
+
+        audio: {
+            active: false,
+            token: 0,
+            chunks: [],
+            index: 0
+        },
+
+        lastScroll: window.scrollY || 0
+    };
+
+    const englishText = new WeakMap();
+
+    /* =====================================================
+       04. STORAGE
+    ===================================================== */
+
+    function readStorage(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch {
+            return null;
+        }
+    }
+
+    function saveStorage(key, value) {
+        try {
+            localStorage.setItem(key, value);
+        } catch (error) {
+            log("Storage", "LocalStorage unavailable", error);
+        }
+    }
+
+    /* =====================================================
+       05. DEBUG LOGGER
+    ===================================================== */
+
+    function log(feature, message, error = null) {
+        if (!CONFIG.debug) return;
+
+        const prefix = `[Haproven Header / ${feature}]`;
+
+        if (error) {
+            console.warn(prefix, message, error);
+        } else {
+            console.info(prefix, message);
+        }
+    }
+
+    /* =====================================================
+       06. DOM HELPERS
+    ===================================================== */
+
+    function $(selector, root = document) {
+        return root.querySelector(selector);
+    }
+
+    function $$(selector, root = document) {
+        return [...root.querySelectorAll(selector)];
+    }
+
+    /* =====================================================
+       07. URL HELPERS
+    ===================================================== */
+
+    function safeURL(value) {
+        if (
+            typeof value !== "string" ||
+            !value.trim()
+        ) {
+            return null;
+        }
+
+        if (value.trim() === "#") return "#";
+
+        try {
+            const url = new URL(value.trim(), location.href);
+
+            if (!["http:", "https:"].includes(url.protocol)) {
+                return null;
+            }
+
+            return url.href;
+
+        } catch {
+            return null;
+        }
+    }
+
+    function setLink(anchor, value) {
+        const url = safeURL(value);
+
+        if (!url) return false;
+
+        anchor.href = url;
+
+        if (url !== "#") {
+            const parsed = new URL(url);
+
+            if (parsed.origin !== location.origin) {
+                anchor.target = "_blank";
+                anchor.rel = "noopener noreferrer";
+            }
+        }
+
+        return true;
+    }
+
+    function normalizePath(path) {
+        let value = String(path || "/")
+            .replace(/\/index\.html$/i, "/")
+            .replace(/\/+/g, "/");
+
+        if (value.length > 1) {
+            value = value.replace(/\/$/, "");
+        }
+
+        return value;
+    }
+
+    function isActive(value) {
+        const href = safeURL(value);
+
+        if (!href || href === "#") return false;
+
+        const target = new URL(href);
+
+        return (
+            target.origin === location.origin &&
+            normalizePath(target.pathname) ===
+            normalizePath(location.pathname) &&
+            (!target.hash || target.hash === location.hash)
+        );
+    }
+
+    /* =====================================================
+       08. ICON HELPER
+    ===================================================== */
+
+    function icon(name = "fa-link") {
+        const element = document.createElement("i");
+        const value = String(name).trim();
+
+        element.className =
+            value.includes(" ") || value.startsWith("ri-")
+                ? value
+                : value.startsWith("fa-")
+                    ? `fa-solid ${value}`
+                    : value;
+
+        element.setAttribute("aria-hidden", "true");
+
+        return element;
+    }
+
+    /* =====================================================
+       09. JSON VALIDATORS
+    ===================================================== */
+
+    function validateNavigation(data) {
+        return (
+            data &&
+            typeof data === "object" &&
+            Array.isArray(data.navigation_system)
+        );
+    }
+
+    function validateHub(data) {
+        return (
+            data &&
+            typeof data === "object" &&
+            (
+                Array.isArray(data["hub-menu"]) ||
+                Array.isArray(data.social_links)
+            )
+        );
+    }
+
+    /* =====================================================
+       10. JSON FETCH ENGINE
+       - Validates HTTP status
+       - Validates JSON content
+       - Supports multiple fallback URLs
+       - Avoids noisy console messages
+    ===================================================== */
+
+    async function fetchSources(sources, validate) {
+        let lastError = null;
+
+        for (const source of sources) {
+            try {
+                const response = await fetch(source, {
+                    method: "GET",
+                    cache: "no-cache",
+                    headers: {
+                        Accept: "application/json"
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const text = await response.text();
+
+                if (!text.trim()) {
+                    throw new Error("Empty JSON response");
+                }
+
+                let data;
+
+                try {
+                    data = JSON.parse(text);
+                } catch {
+                    throw new Error(
+                        "Invalid JSON response. Check the JSON file."
+                    );
+                }
+
+                if (!validate(data)) {
+                    throw new Error(
+                        "JSON structure does not match the expected format."
+                    );
+                }
+
+                return data;
+
+            } catch (error) {
+                lastError = error;
+
+                log(
+                    "JSON",
+                    `Source unavailable: ${source}`,
+                    error
+                );
+            }
+        }
+
+        throw lastError ||
+            new Error("No valid JSON source available");
+    }
+
+    /* =====================================================
+       11. CENTRAL DATA MANAGER
+       Prevents duplicate requests.
+    ===================================================== */
+
+    function getData(type, force = false) {
+        if (!CONFIG[type]) {
+            return Promise.reject(
+                new Error(`Unknown data type: ${type}`)
+            );
+        }
+
+        if (!force && state.data[type]) {
+            return Promise.resolve(state.data[type]);
+        }
+
+        if (!force && state.requests[type]) {
+            return state.requests[type];
+        }
+
+        if (force) {
+            state.requests[type] = null;
+            state.data[type] = null;
+        }
+
+        const version = ++state.requestVersion[type];
+
+        const validator = type === "navigation"
+            ? validateNavigation
+            : validateHub;
+
+        const request = fetchSources(
+            CONFIG[type],
+            validator
+        ).then(data => {
+            if (state.requestVersion[type] !== version) {
+                return state.data[type] || data;
+            }
+
+            state.data[type] = data;
+
+            return data;
+
+        }).finally(() => {
+            if (state.requests[type] === request) {
+                state.requests[type] = null;
+            }
+        });
+
+        state.requests[type] = request;
+
+        return request;
+    }
+
+    /* =====================================================
+       12. NAVIGATION LINK CREATOR
+    ===================================================== */
+
+    function makeNavLink(item, className = "", dropdown = false) {
+        if (!item || typeof item !== "object") {
+            return null;
+        }
+
+        const anchor = document.createElement("a");
+
+        const href =
+            item.url ||
+            item.href ||
+            (dropdown ? "#" : null);
+
+        if (!setLink(anchor, href)) return null;
+
+        if (className) {
+            anchor.className = className;
+        }
+
+        if (item.icon) {
+            anchor.appendChild(icon(item.icon));
+        }
+
+        const label = document.createElement("span");
+
+        label.textContent =
+            item.name ||
+            item.title ||
+            "Untitled";
+
+        anchor.appendChild(label);
+
+        if (isActive(href)) {
+            anchor.classList.add("active");
+            anchor.setAttribute("aria-current", "page");
+        }
+
+        return anchor;
+    }
+
+    /* =====================================================
+       13. NAVIGATION ITEM
+    ===================================================== */
+
+    function makeNavItem(item, mobile = false) {
+        if (!item || typeof item !== "object") {
+            return null;
+        }
+
+        const children = Array.isArray(item.dropdown_items)
+            ? item.dropdown_items
+            : [];
+
+        const isDropdown = children.length > 0;
+
+        const li = document.createElement("li");
+
+        li.className = mobile
+            ? "mobile-nav-item"
+            : "nav-item";
+
+        const link = makeNavLink(
+            item,
+            isDropdown ? "dropdown-toggle" : "nav-link",
+            isDropdown
+        );
+
+        if (!link) return null;
+
+        li.appendChild(link);
+
+        if (!isDropdown) return li;
+
+        li.classList.add("dropdown");
+
+        const submenu = document.createElement("ul");
+
+        submenu.className = "dropdown-menu";
+
+        children.forEach(child => {
+            const childLink = makeNavLink(child);
+
+            if (!childLink) return;
+
+            const childLi = document.createElement("li");
+
+            if (mobile) {
+                childLi.className = "mobile-sub-item";
+            }
+
+            childLi.appendChild(childLink);
+            submenu.appendChild(childLi);
+        });
+
+        if (!submenu.children.length) {
+            li.classList.remove("dropdown");
+            link.classList.remove("dropdown-toggle");
+
+            return li;
+        }
+
+        link.classList.add("dropdown-toggle");
+
+        link.setAttribute("aria-expanded", "false");
+
+        link.appendChild(icon("fa-chevron-down"));
+
+        li.appendChild(submenu);
+
+        if (submenu.querySelector(".active")) {
+            li.classList.add("has-active-child");
+
+            if (mobile) {
+                li.classList.add("open");
+
+                link.setAttribute("aria-expanded", "true");
+            }
+        }
+
+        return li;
+    }
+
+    /* =====================================================
+       14. RENDER NAVIGATION
+       Existing HTML remains if JSON is unavailable.
+    ===================================================== */
+
+    function renderNavigation(data) {
+        if (!validateNavigation(data)) return;
+
+        const desktop = $("#header-links");
+        const mobile = $("#mobile-sidebar");
+
+        if (!desktop && !mobile) return;
+
+        const desktopFragment =
+            document.createDocumentFragment();
+
+        const mobileFragment =
+            document.createDocumentFragment();
+
+        data.navigation_system.forEach(category => {
+            const items = Array.isArray(category?.items)
+                ? category.items
+                : [];
+
+            items.forEach(item => {
+                const placements = Array.isArray(item.placements)
+                    ? item.placements
+                    : [];
+
+                if (placements.includes("header")) {
+                    const element = makeNavItem(item, false);
+
+                    if (element) {
+                        desktopFragment.appendChild(element);
+                    }
+                }
+
+                if (placements.includes("sidebar_mobile")) {
+                    const element = makeNavItem(item, true);
+
+                    if (element) {
+                        mobileFragment.appendChild(element);
+                    }
+                }
+            });
+        });
+
+        if (desktop && desktopFragment.childNodes.length) {
+            desktop.replaceChildren(desktopFragment);
+        }
+
+        if (mobile && mobileFragment.childNodes.length) {
+            mobile.replaceChildren(mobileFragment);
+        }
+    }
+
+    async function loadNavigation() {
+        if (
+            !$("#header-links") &&
+            !$("#mobile-sidebar")
+        ) {
+            return;
+        }
+
+        try {
+            const data = await getData("navigation");
+
+            renderNavigation(data);
+
+        } catch (error) {
+            log(
+                "Navigation",
+                "Using existing HTML navigation",
+                error
+            );
+        }
+    }
+
+    /* =====================================================
+       15. HAPROVEN ECOSYSTEM
+       Target: #by-haproven
+    ===================================================== */
+
+    async function loadEcosystem() {
+        const container = $("#by-haproven");
+
+        if (!container) return;
+
+        try {
+            const data = await getData("hub");
+
+            const items = data["hub-menu"];
+
+            if (!Array.isArray(items)) return;
+
+            const fragment =
+                document.createDocumentFragment();
+
+            items.forEach(item => {
+                if (!item?.name || !item?.url) return;
+
+                const li = document.createElement("li");
+
+                const anchor = document.createElement("a");
+
+                if (!setLink(anchor, item.url)) return;
+
+                anchor.className = "member-box";
+
+                const imageURL = safeURL(item.img);
+
+                if (imageURL && imageURL !== "#") {
+                    const image = document.createElement("img");
+
+                    image.src = imageURL;
+                    image.alt = item.name;
+                    image.loading = "lazy";
+
+                    anchor.appendChild(image);
+                }
+
+                const label = document.createElement("span");
+
+                label.textContent = item.name;
+
+                anchor.appendChild(label);
+                li.appendChild(anchor);
+
+                fragment.appendChild(li);
+            });
+
+            if (fragment.childNodes.length) {
+                container.replaceChildren(fragment);
+            }
+
+        } catch (error) {
+            log(
+                "Ecosystem",
+                "Keeping existing HTML",
+                error
+            );
+        }
+    }
+
+    /* =====================================================
+       16. SOCIAL LINKS
+       Target: #header .haproven-sosal-links
+    ===================================================== */
+
+    async function loadSocial() {
+        const containers =
+            $$("#header .haproven-sosal-links");
+
+        if (!containers.length) return;
+
+        try {
+            const data = await getData("hub");
+
+            if (!Array.isArray(data.social_links)) return;
+
+            containers.forEach(container => {
+                const fragment =
+                    document.createDocumentFragment();
+
+                const isList = container.tagName === "UL";
+
+                data.social_links.forEach(item => {
+                    if (
+                        !item ||
+                        item.is_active === false ||
+                        !item.platform ||
+                        !item.url ||
+                        !item.icon
+                    ) {
+                        return;
+                    }
+
+                    const url = safeURL(item.url);
+
+                    if (!url || url === "#") return;
+
+                    const anchor = document.createElement("a");
+
+                    anchor.href = url;
+                    anchor.target = "_blank";
+                    anchor.rel = "noopener noreferrer";
+
+                    anchor.className = "social-link-item";
+                    anchor.title = item.platform;
+
+                    anchor.setAttribute(
+                        "aria-label",
+                        item.platform
+                    );
+
+                    const socialIcon = icon(item.icon);
+
+                    if (item.color) {
+                        socialIcon.style.color = item.color;
+
+                        anchor.style.setProperty(
+                            "--icon-color",
+                            item.color
+                        );
+                    }
+
+                    anchor.appendChild(socialIcon);
+
+                    if (isList) {
+                        const li = document.createElement("li");
+
+                        li.appendChild(anchor);
+
+                        fragment.appendChild(li);
+
+                    } else {
+                        fragment.appendChild(anchor);
+                    }
+                });
+
+                if (fragment.childNodes.length) {
+                    container.replaceChildren(fragment);
+                }
+            });
+
+        } catch (error) {
+            log(
+                "Social",
+                "Keeping existing HTML",
+                error
+            );
+        }
+    }
+
+    /* =====================================================
+       17. THEME SYSTEM
+    ===================================================== */
+
+    function preferredTheme() {
+        const saved = readStorage(CONFIG.storage.theme);
+
+        if (saved === "dark" || saved === "light") {
+            return saved;
+        }
+
+        return window.matchMedia?.(
+            "(prefers-color-scheme: dark)"
+        ).matches
+            ? "dark"
+            : "light";
+    }
+
+    function updateThemeButton() {
+        const button = $("#theme-toggle");
+
+        if (!button) return;
+
+        const dark =
+            document.body.classList.contains("dark-mode");
+
+        const sun = $(".sun", button);
+        const moon = $(".moon", button);
+
+        if (sun) {
+            sun.style.display = dark ? "none" : "inline";
+        }
+
+        if (moon) {
+            moon.style.display = dark ? "inline" : "none";
+        }
+    }
+
+    function setTheme(mode, save = true) {
+        const dark = mode === "dark";
+
+        document.body.classList.toggle("dark-mode", dark);
+
+        document.documentElement.classList.toggle(
+            "dark",
+            dark
+        );
+
+        document.documentElement.dataset.theme =
+            dark ? "dark" : "light";
+
+        if (save) {
+            saveStorage(
+                CONFIG.storage.theme,
+                dark ? "dark" : "light"
+            );
+        }
+
+        updateThemeButton();
+    }
+
+    function toggleTheme() {
+        setTheme(
+            document.body.classList.contains("dark-mode")
+                ? "light"
+                : "dark"
+        );
+    }
+
+    /* =====================================================
+       18. LANGUAGE SYSTEM
+    ===================================================== */
+
+    function applyLanguage(root = document) {
+        const elements = [];
+
+        if (
+            root instanceof Element &&
+            root.matches("[data-hi]")
+        ) {
+            elements.push(root);
+        }
+
+        root.querySelectorAll?.("[data-hi]").forEach(element => {
+            elements.push(element);
+        });
+
+        elements.forEach(element => {
+            if (!englishText.has(element)) {
+                englishText.set(
+                    element,
+                    element.getAttribute("data-en") ??
+                    element.textContent
+                );
+            }
+
+            element.textContent =
+                state.language === "hi"
+                    ? element.getAttribute("data-hi") || ""
+                    : englishText.get(element);
+        });
+
+        document.documentElement.lang = state.language;
+
+        $$("#langBtn").forEach(button => {
+            button.textContent =
+                state.language === "hi"
+                    ? "Eng."
+                    : "हिंदी";
+        });
+    }
+
+    function toggleLanguage() {
+        state.language =
+            state.language === "hi"
+                ? "en"
+                : "hi";
+
+        saveStorage(
+            CONFIG.storage.language,
+            state.language
+        );
+
+        stopAudio();
+        applyLanguage();
+    }
+
+    /* =====================================================
+       19. AUDIO READER
+    ===================================================== */
+
+    function audioSupported() {
+        return (
+            "speechSynthesis" in window &&
+            "SpeechSynthesisUtterance" in window
+        );
+    }
+
+    function chooseVoice() {
+        const voices = speechSynthesis.getVoices();
+
+        const preferred =
+            state.language === "hi"
+                ? "hi-IN"
+                : "en-IN";
+
+        return (
+            voices.find(voice => voice.lang === preferred) ||
+            voices.find(voice =>
+                voice.lang.startsWith(state.language)
+            ) ||
+            voices.find(voice =>
+                voice.lang.startsWith("en")
+            ) ||
+            voices[0] ||
+            null
+        );
+    }
+
+    function updateAudioButton() {
+        const button = $("#main-audio-button");
+
+        if (!button) return;
+
+        const playing = state.audio.active;
+
+        const iconElement = $("i", button);
+        const label = $("span", button);
+
+        if (iconElement) {
+            iconElement.className = playing
+                ? "fa-solid fa-stop"
+                : "fa-solid fa-volume-low";
+        }
+
+        if (label) {
+            label.textContent = playing
+                ? "Stop"
+                : "Audio";
+        }
+
+        button.classList.toggle(
+            "audio-playing",
+            playing
+        );
+
+        button.setAttribute(
+            "aria-label",
+            playing ? "Stop audio" : "Read page"
+        );
+    }
+
+    function splitText(text, maxLength) {
+        const sentences =
+            text.match(/[^.!?।]+[.!?।]*/g) || [text];
+
+        const chunks = [];
+
+        let current = "";
+
+        sentences.forEach(sentence => {
+            const words = sentence.trim().split(/\s+/);
+
+            words.forEach(word => {
+                if (!word) return;
+
+                if (
+                    (current + " " + word).trim().length >
+                    maxLength
+                ) {
+                    if (current) {
+                        chunks.push(current.trim());
+                    }
+
+                    current = word;
+
+                } else {
+                    current +=
+                        (current ? " " : "") + word;
+                }
+            });
+        });
+
+        if (current.trim()) {
+            chunks.push(current.trim());
+        }
+
+        return chunks;
+    }
+
+    function stopAudio() {
+        state.audio.token++;
+        state.audio.active = false;
+        state.audio.chunks = [];
+        state.audio.index = 0;
+
+        if (audioSupported()) {
+            speechSynthesis.cancel();
+        }
+
+        updateAudioButton();
+    }
+
+    function speakNext(token) {
+        if (
+            !state.audio.active ||
+            token !== state.audio.token
+        ) {
+            return;
+        }
+
+        if (
+            state.audio.index >=
+            state.audio.chunks.length
+        ) {
+            stopAudio();
+            return;
+        }
+
+        const text =
+            state.audio.chunks[state.audio.index++];
+
+        const speech =
+            new SpeechSynthesisUtterance(text);
+
+        const voice = chooseVoice();
+
+        speech.lang =
+            state.language === "hi"
+                ? "hi-IN"
+                : "en-IN";
+
+        if (voice) {
+            speech.voice = voice;
+            speech.lang = voice.lang;
+        }
+
+        speech.rate = CONFIG.audio.rate;
+        speech.pitch = CONFIG.audio.pitch;
+        speech.volume = CONFIG.audio.volume;
+
+        speech.onend = () => speakNext(token);
+
+        speech.onerror = event => {
+            if (token !== state.audio.token) return;
+
+            log("Audio", `Speech error: ${event.error}`);
+
+            stopAudio();
+        };
+
+        speechSynthesis.speak(speech);
+    }
+
+    function toggleAudio() {
+        if (!audioSupported()) {
+            log("Audio", "Speech synthesis not supported");
+            return;
+        }
+
+        if (state.audio.active) {
+            stopAudio();
+            return;
+        }
+
+        const main = $(CONFIG.audio.selector);
+
+        if (!main) {
+            log("Audio", "Main content not found");
+            return;
+        }
+
+        const text = (
+            main.innerText ||
+            main.textContent ||
+            ""
+        ).replace(/\s+/g, " ").trim();
+
+        if (!text) {
+            log("Audio", "No readable text found");
+            return;
+        }
+
+        stopAudio();
+
+        state.audio.chunks = splitText(
+            text,
+            CONFIG.audio.chunkLength
+        );
+
+        state.audio.index = 0;
+        state.audio.active = true;
+
+        const token = state.audio.token;
+
+        updateAudioButton();
+
+        speakNext(token);
+    }
+
+    /* =====================================================
+       20. BRAND LOGO CSS
+    ===================================================== */
+
+    function injectBrandCSS() {
+        if ($("#haproven-brand-style")) return;
+
+        const style = document.createElement("style");
+
+        style.id = "haproven-brand-style";
+
+        style.textContent = `
+            .haproven-brand {
+                display: flex;
+                align-items: center;
+                width: max-content;
+                cursor: pointer;
+                user-select: none;
+            }
+
+            .haproven-icon {
+                position: relative;
+                width: 36px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .shadow-layer {
+                position: absolute;
+                width: 33px;
+                height: 45px;
+                top: -2px;
+                left: -2px;
+                opacity: .35;
+                background: linear-gradient(
+                    135deg,
+                    #bc1be7,
+                    #ffffff55
+                );
+                clip-path: polygon(
+                    0 0,
+                    100% 0,
+                    100% 100%,
+                    50% 88%,
+                    0 100%
+                );
+                border-radius: 6px 6px 0 0;
+            }
+
+            .main-bookmark {
+                position: relative;
+                width: 30px;
+                height: 42px;
+                background: linear-gradient(
+                    135deg,
+                    #bc1be7,
+                    #d94dff
+                );
+                clip-path: polygon(
+                    0 0,
+                    100% 0,
+                    100% 100%,
+                    50% 88%,
+                    0 100%
+                );
+                border-radius: 6px 6px 0 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2;
+                box-shadow: 0 7px 16px
+                    rgba(188, 27, 231, .30);
+            }
+
+            .haproven-icon svg {
+                width: 32px;
+                height: 32px;
+                margin-right: -4px;
+                fill: none;
+            }
+
+            .path-line {
+                stroke: #fff;
+                stroke-width: 6;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                stroke-dasharray: 260;
+                stroke-dashoffset: 260;
+                animation: hapDraw 2.8s ease-in-out infinite;
+            }
+
+            .brand-bar {
+                min-height: 30px;
+                padding: 2px 7px;
+                display: flex;
+                align-items: center;
+                margin-left: -2px;
+                border-radius: 0 8px 8px 0;
+                border: 2px solid #bc1be7;
+                border-left: none;
+                backdrop-filter: blur(10px);
+                background: var(--bg,#dddcdc);
+            }
+
+            .brand-text {
+                display: flex;
+                flex-direction: column;
+                line-height: 1;
+            }
+
+            .brand-text strong {
+                color: var(--texth,#000);
+                font-size: 11px;
+                font-weight: 900;
+                letter-spacing: .25px;
+            }
+
+            .brand-text small {
+                font-size: 8px;
+                font-weight: 600;
+                opacity: .7;
+                margin-top: 2px;
+                text-transform: uppercase;
+                color:var(--text,#111);
+            }
+
+            .haproven-brand.icon-only .brand-bar {
+                display: none;
+            }
+
+            @keyframes hapDraw {
+                0% {
+                    stroke-dashoffset: 260;
+                    opacity: .6;
+                }
+
+                50% {
+                    stroke-dashoffset: 0;
+                    opacity: 1;
+                }
+
+                100% {
+                    stroke-dashoffset: -260;
+                    opacity: .6;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .path-line {
+                    animation: none;
+                    stroke-dashoffset: 0;
+                }
+            }
+        `;
+
+        document.head.appendChild(style);
+    }
+
+    /* =====================================================
+       21. BRAND LOGO INITIALIZER
+    ===================================================== */
+
+    function initBrand() {
+        const brands = $$("#header .haproven-brand");
+
+        if (!brands.length) return;
+
+        injectBrandCSS();
+
+        brands.forEach(element => {
+            if (element.dataset.brandReady === "true") {
+                return;
+            }
+
+            const fullName =
+                element.dataset.name || "Haproven";
+
+            const parts =
+                fullName.split(/\s+by\s+/i);
+
+            const name =
+                parts[0]?.trim() || "Haproven";
+
+            const by =
+                parts.slice(1).join(" by ").trim();
+
+            const symbol =
+                document.createElement("div");
+
+            symbol.className = "haproven-icon";
+
+            const shadow =
+                document.createElement("div");
+
+            shadow.className = "shadow-layer";
+
+            const bookmark =
+                document.createElement("div");
+
+            bookmark.className = "main-bookmark";
+
+            bookmark.innerHTML = `
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <path class="path-line"
+                        d="M10 0 L10 70 A10 10 0 0 0 30 70
+                        L30 20 A10 10 0 0 1 50 20
+                        L50 70 A16 9 0 0 0 70 80
+                        A13 20 0 0 1 80 94 L100 95"/>
+                </svg>
+            `;
+
+            symbol.append(shadow, bookmark);
+
+            const bar =
+                document.createElement("div");
+
+            bar.className = "brand-bar";
+
+            const text =
+                document.createElement("span");
+
+            text.className = "brand-text";
+
+            const strong =
+                document.createElement("strong");
+
+            strong.textContent = name;
+
+            text.appendChild(strong);
+
+            if (by) {
+                const small =
+                    document.createElement("small");
+
+                small.textContent = `by ${by}`;
+
+                text.appendChild(small);
+            }
+
+            bar.appendChild(text);
+
+            element.replaceChildren(symbol, bar);
+
+            element.dataset.brandReady = "true";
+        });
+    }
+
+    /* =====================================================
+       22. MENU HELPERS
+    ===================================================== */
+
+    function closeAppsMenu() {
+        $("#teamDropdown")?.classList.remove("active");
+
+        const button = $("#dot6menu");
+
+        button?.classList.remove("active");
+
+        button?.setAttribute("aria-expanded", "false");
+    }
+
+    function closeMobileMenu() {
+        $("#navbar-mobile")?.classList.remove("show");
+
+        const button = $("#mobile-menu-toggle");
+
+        button?.classList.remove("active");
+
+        button?.setAttribute("aria-expanded", "false");
+
+        document.body.style.overflow = "";
+    }
+
+    function closeMenus() {
+        closeAppsMenu();
+        closeMobileMenu();
+    }
+
+    /* =====================================================
+       23. EVENT BINDING
+       Uses AbortController to prevent duplicate listeners.
+    ===================================================== */
+
+    function bindEvents(header) {
+        state.controller?.abort();
+
+        const controller = new AbortController();
+
+        state.controller = controller;
+
+        const { signal } = controller;
+
+        const appsButton = $("#dot6menu", header);
+        const appsMenu = $("#teamDropdown", header);
+
+        const mobileButton =
+            $("#mobile-menu-toggle", header);
+
+        const mobileMenu =
+            $("#navbar-mobile", header);
+
+        /* SIX DOT MENU */
+
+        appsButton?.addEventListener("click", event => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const open =
+                !appsMenu?.classList.contains("active");
+
+            closeMobileMenu();
+
+            appsMenu?.classList.toggle("active", open);
+
+            appsButton.classList.toggle("active", open);
+
+            appsButton.setAttribute(
+                "aria-expanded",
+                String(open)
+            );
+        }, { signal });
+
+        /* MOBILE MENU */
+
+        function toggleMobileMenu() {
+            if (!mobileMenu) return;
+
+            const open =
+                !mobileMenu.classList.contains("show");
+
+            closeAppsMenu();
+
+            mobileMenu.classList.toggle("show", open);
+
+            mobileButton?.classList.toggle("active", open);
+
+            mobileButton?.setAttribute(
+                "aria-expanded",
+                String(open)
+            );
+
+            document.body.style.overflow =
+                open ? "hidden" : "";
+        }
+
+        if (mobileButton) {
+            mobileButton.setAttribute("role", "button");
+            mobileButton.setAttribute("tabindex", "0");
+            mobileButton.setAttribute("aria-expanded", "false");
+
+            mobileButton.addEventListener(
+                "click",
+                toggleMobileMenu,
+                { signal }
+            );
+
+            mobileButton.addEventListener("keydown", event => {
+                if (
+                    event.key === "Enter" ||
+                    event.key === " "
+                ) {
+                    event.preventDefault();
+                    toggleMobileMenu();
+                }
+            }, { signal });
+        }
+
+        /* DROPDOWN NAVIGATION */
+
+        header.addEventListener("click", event => {
+            const trigger =
+                event.target.closest(".dropdown-toggle");
+
+            if (
+                !trigger ||
+                !header.contains(trigger)
+            ) {
+                return;
+            }
+
+            const parent = trigger.closest(".dropdown");
+
+            const submenu =
+                parent?.querySelector(".dropdown-menu");
+
+            if (!submenu) return;
+
+            event.preventDefault();
+
+            const open =
+                !parent.classList.contains("open");
+
+            parent.classList.toggle("open", open);
+
+            trigger.setAttribute(
+                "aria-expanded",
+                String(open)
+            );
+        }, { signal });
+
+        /* MOBILE LINK CLICK */
+
+        mobileMenu?.addEventListener("click", event => {
+            const link = event.target.closest("a");
+
+            if (
+                link &&
+                !link.classList.contains("dropdown-toggle")
+            ) {
+                closeMobileMenu();
+            }
+        }, { signal });
+
+        /* OUTSIDE CLICK */
+
+        document.addEventListener("click", event => {
+            const target = event.target;
+
+            if (
+                appsButton &&
+                appsMenu &&
+                !appsButton.contains(target) &&
+                !appsMenu.contains(target)
+            ) {
+                closeAppsMenu();
+            }
+
+            if (
+                mobileButton &&
+                mobileMenu &&
+                !mobileButton.contains(target) &&
+                !mobileMenu.contains(target)
+            ) {
+                closeMobileMenu();
+            }
+        }, { signal });
+
+        /* ESCAPE KEY */
+
+        document.addEventListener("keydown", event => {
+            if (event.key !== "Escape") return;
+
+            closeMenus();
+
+            $$(".dropdown.open", header).forEach(item => {
+                item.classList.remove("open");
+
+                $(".dropdown-toggle", item)
+                    ?.setAttribute("aria-expanded", "false");
+            });
+        }, { signal });
+
+        /* RESIZE */
+
+        window.addEventListener("resize", () => {
+            if (
+                window.innerWidth >
+                CONFIG.mobileBreakpoint
+            ) {
+                closeMobileMenu();
+            }
+        }, { signal });
+
+        /* THEME */
+
+        $("#theme-toggle", header)?.addEventListener(
+            "click",
+            event => {
+                event.preventDefault();
+                toggleTheme();
+            },
+            { signal }
+        );
+
+        /* LANGUAGE */
+
+        const languageAction =
+            $("#langBtn", header)?.closest(".action-box");
+
+        if (languageAction) {
+            languageAction.removeAttribute("onclick");
+
+            languageAction.addEventListener("click", event => {
+                event.preventDefault();
+                toggleLanguage();
+            }, { signal });
+        }
+
+        /* AUDIO */
+
+        $("#main-audio-button", header)?.addEventListener(
+            "click",
+            event => {
+                event.preventDefault();
+                toggleAudio();
+            },
+            { signal }
+        );
+
+        /* LOGIN */
+
+        $("#login-action", header)?.addEventListener(
+            "click",
+            event => {
+                const href =
+                    event.currentTarget.getAttribute("href");
+
+                if (!href || href === "#") {
+                    event.preventDefault();
+
+                    log(
+                        "Login",
+                        "Configure login URL in header HTML"
+                    );
+                }
+            },
+            { signal }
+        );
+
+        log("Events", "Header events bound");
+    }
+
+    /* =====================================================
+       24. HEADER SCROLL
+    ===================================================== */
+
+    function handleScroll() {
+        if (!CONFIG.hideOnScroll) return;
+
+        const header = $("#header");
+
+        if (!header) return;
+
+        const current =
+            Math.max(0, window.scrollY || 0);
+
+        if (
+            current > state.lastScroll &&
+            current > CONFIG.scrollThreshold
+        ) {
+            header.classList.add("hide");
+
+        } else if (
+            current < state.lastScroll ||
+            current <= 10
+        ) {
+            header.classList.remove("hide");
+        }
+
+        state.lastScroll = current;
+    }
+
+    /* =====================================================
+       25. INITIALIZE HEADER
+    ===================================================== */
+
+    function init() {
+        const header = $("#header");
+
+        if (!header) {
+            log("Init", "Header not found");
+            return false;
+        }
+
+        if (state.header !== header) {
+            state.controller?.abort();
+
+            state.header = header;
+
+            bindEvents(header);
+
+            log("Init", "New header detected");
+        }
+
+        initBrand();
+
+        updateThemeButton();
+        updateAudioButton();
+
+        applyLanguage(header);
+
+        // Independent loaders.
+        loadNavigation();
+        loadEcosystem();
+        loadSocial();
+
+        handleScroll();
+
+        return true;
+    }
+
+    /* =====================================================
+       26. RELOAD SYSTEM
+    ===================================================== */
+
+    async function reload(type = "all") {
+        const valid = [
+            "all",
+            "navigation",
+            "hub"
+        ];
+
+        if (!valid.includes(type)) {
+            log("Reload", `Unknown type: ${type}`);
+            return;
+        }
+
+        const tasks = [];
+
+        if (
+            type === "all" ||
+            type === "navigation"
+        ) {
+            tasks.push(
+                getData("navigation", true)
+                    .then(data => renderNavigation(data))
+                    .catch(error => {
+                        log(
+                            "Reload",
+                            "Navigation reload failed",
+                            error
+                        );
+                    })
+            );
+        }
+
+        if (
+            type === "all" ||
+            type === "hub"
+        ) {
+            tasks.push(
+                getData("hub", true)
+                    .then(() => Promise.all([
+                        loadEcosystem(),
+                        loadSocial()
+                    ]))
+                    .catch(error => {
+                        log(
+                            "Reload",
+                            "Hub reload failed",
+                            error
+                        );
+                    })
+            );
+        }
+
+        return Promise.allSettled(tasks);
+    }
+
+    /* =====================================================
+       27. REPORT / DIAGNOSTICS
+    ===================================================== */
+
+    function report() {
+        return {
+            version: "7.2",
+            headerFound: Boolean($("#header")),
+
+            navigationLoaded:
+                Boolean(state.data.navigation),
+
+            hubLoaded:
+                Boolean(state.data.hub),
+
+            language: state.language,
+
+            theme:
+                document.documentElement.dataset.theme,
+
+            audioPlaying:
+                state.audio.active,
+
+            elements: {
+                desktopNav: Boolean($("#header-links")),
+                mobileNav: Boolean($("#mobile-sidebar")),
+
+                social: Boolean(
+                    $("#header .haproven-sosal-links")
+                ),
+
+                ecosystem: Boolean($("#by-haproven")),
+                appsMenu: Boolean($("#dot6menu")),
+                theme: Boolean($("#theme-toggle")),
+                language: Boolean($("#langBtn")),
+                audio: Boolean($("#main-audio-button"))
+            }
+        };
+    }
+
+    /* =====================================================
+       28. PUBLIC API
+    ===================================================== */
+
+    const API = {
+        version: "7.2",
+        config: CONFIG,
+
+        init,
+        reload,
+        report,
+
+        navigation: loadNavigation,
+        ecosystem: loadEcosystem,
+        social: loadSocial,
+
+        theme: {
+            set: setTheme,
+            toggle: toggleTheme
+        },
+
+        language: {
+            toggle: toggleLanguage,
+            apply: applyLanguage
+        },
+
+        audio: {
+            toggle: toggleAudio,
+            stop: stopAudio
+        },
+
+        menus: {
+            close: closeMenus
+        },
+
+        logo: initBrand
+    };
+
+    window.HaprovenHeader = API;
+
+    /* =====================================================
+       29. COMPATIBILITY FUNCTIONS
+    ===================================================== */
+
+    window.initHeader = init;
+    window.loadHeaderNavigation = loadNavigation;
+    window.loadByHaproven = loadEcosystem;
+    window.loadHeaderSocialLinks = loadSocial;
+
+    window.toggleLanguage = toggleLanguage;
+    window.applyLanguage = applyLanguage;
+
+    window.toggleTheme = toggleTheme;
+    window.setTheme = setTheme;
+
+    window.startHaprovenLogo = initBrand;
+    window.stopHeaderAudio = stopAudio;
+
+    /* =====================================================
+       30. COMPONENT EVENTS
+    ===================================================== */
+
+    document.addEventListener("sectionLoaded", event => {
+        const detail = event.detail || {};
+
+        if (detail.name === "header") {
+            init();
+            return;
+        }
+
+        const container = detail.container;
+
+        if (container instanceof Element) {
+            applyLanguage(container);
+        }
+
+        if (state.audio.active) {
+            stopAudio();
+        }
+    });
+
+    document.addEventListener("websiteLoaded", () => {
+        init();
+        applyLanguage();
+    });
+
+    /* =====================================================
+       31. NAVIGATION EVENTS
+    ===================================================== */
+
+    window.addEventListener("hashchange", () => {
+        if (state.data.navigation) {
+            renderNavigation(state.data.navigation);
+        }
+    });
+
+    window.addEventListener("popstate", () => {
+        if (state.data.navigation) {
+            renderNavigation(state.data.navigation);
+        }
+    });
+
+    window.addEventListener(
+        "scroll",
+        handleScroll,
+        { passive: true }
+    );
+
+    /* =====================================================
+       32. DYNAMIC HEADER OBSERVER
+    ===================================================== */
+
+    function observeHeader() {
+        if (state.observer) return;
+
+        state.observer = new MutationObserver(() => {
+            const header = $("#header");
+
+            if (
+                header &&
+                header !== state.header
+            ) {
+                log("Observer", "Dynamic header detected");
+
+                init();
+            }
+        });
+
+        state.observer.observe(
+            document.documentElement,
+            {
+                childList: true,
+                subtree: true
+            }
+        );
+    }
+
+    /* =====================================================
+       33. START SYSTEM
+    ===================================================== */
+
+    function start() {
+        setTheme(preferredTheme(), false);
+
+        observeHeader();
+
+        init();
+
+        applyLanguage();
+
+        log("System", "Haproven Header V7.2 started");
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            start,
+            { once: true }
+        );
+    } else {
+        start();
+    }
+
+})();
+
+ </script>
